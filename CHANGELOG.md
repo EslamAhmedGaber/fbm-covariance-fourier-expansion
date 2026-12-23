@@ -1,3 +1,11 @@
+# CovFourier v1.5.0
+
+This release accompanies the 23 December 2026 revision of *CovFourier: Gaussian-process learning with two-sided evidence bounds for fractional Brownian motion*.
+
+- Corrects low-noise and thin-window numerical evaluation and adds rounding allowances to the computed evidence intervals.
+- Adds nested ranks, residual covariance products with error bounds, and conditional score intervals for progressive candidate selection.
+- Includes the repeated checks, updated high-rank experiments, and public data used for the river and borehole studies. The December camera simulation resolves 397 of 400 rankings under its stated criteria.
+
 # Changelog
 
 ## v1.4.0 — 2026-11-13

@@ -1,0 +1,226 @@
+{
+ "Theorem 2, Proposition 2, Remark 1 (homoscedastic), H = 0.5, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, trace term, H = 0.5, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, restricted likelihood, H = 0.5, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 3(b): KL + rho/2 <= rho, H = 0.5, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 3(c): posterior divergence and means, H = 0.5, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Proposition S3(a), H = 0.5, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, Proposition 2, Remark 1 (diagonal noise), H = 0.5, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, Proposition 2, Remark 1 (homoscedastic), H = 0.5, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, trace term, H = 0.5, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, restricted likelihood, H = 0.5, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 3(b): KL + rho/2 <= rho, H = 0.5, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 3(c): posterior divergence and means, H = 0.5, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Proposition S3(a), H = 0.5, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, Proposition 2, Remark 1 (diagonal noise), H = 0.5, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, Proposition 2, Remark 1 (homoscedastic), H = 0.55, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, trace term, H = 0.55, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, restricted likelihood, H = 0.55, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 3(b): KL + rho/2 <= rho, H = 0.55, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 3(c): posterior divergence and means, H = 0.55, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Proposition S3(a), H = 0.55, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, Proposition 2, Remark 1 (diagonal noise), H = 0.55, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, Proposition 2, Remark 1 (homoscedastic), H = 0.55, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, trace term, H = 0.55, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, restricted likelihood, H = 0.55, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 3(b): KL + rho/2 <= rho, H = 0.55, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 3(c): posterior divergence and means, H = 0.55, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Proposition S3(a), H = 0.55, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, Proposition 2, Remark 1 (diagonal noise), H = 0.55, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, Proposition 2, Remark 1 (homoscedastic), H = 0.75, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, trace term, H = 0.75, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, restricted likelihood, H = 0.75, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 3(b): KL + rho/2 <= rho, H = 0.75, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 3(c): posterior divergence and means, H = 0.75, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Proposition S3(a), H = 0.75, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, Proposition 2, Remark 1 (diagonal noise), H = 0.75, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, Proposition 2, Remark 1 (homoscedastic), H = 0.75, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, trace term, H = 0.75, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, restricted likelihood, H = 0.75, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 3(b): KL + rho/2 <= rho, H = 0.75, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 3(c): posterior divergence and means, H = 0.75, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Proposition S3(a), H = 0.75, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, Proposition 2, Remark 1 (diagonal noise), H = 0.75, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, Proposition 2, Remark 1 (homoscedastic), H = 0.95, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, trace term, H = 0.95, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, restricted likelihood, H = 0.95, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 3(b): KL + rho/2 <= rho, H = 0.95, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 3(c): posterior divergence and means, H = 0.95, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Proposition S3(a), H = 0.95, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, Proposition 2, Remark 1 (diagonal noise), H = 0.95, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, Proposition 2, Remark 1 (homoscedastic), H = 0.95, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, trace term, H = 0.95, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, restricted likelihood, H = 0.95, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 3(b): KL + rho/2 <= rho, H = 0.95, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 3(c): posterior divergence and means, H = 0.95, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Proposition S3(a), H = 0.95, D = 12": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 2, Proposition 2, Remark 1 (diagonal noise), H = 0.95, D = 12": {
+  "pass": true,
+  "detail": ""
+ }
+}

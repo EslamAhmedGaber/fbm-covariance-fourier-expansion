@@ -1,0 +1,146 @@
+{
+ "Theorem 3: residual product and two-sided quadratic form, H = 0.5, D = 4": {
+  "pass": true,
+  "detail": "width 661.0"
+ },
+ "Theorem 4: Schur ordering and determinant bound, H = 0.5, D = 4": {
+  "pass": true,
+  "detail": "0.557 against 2.96 for all terms"
+ },
+ "Proposition 5: v^T R v <= rho y^T C^-1 y, H = 0.5, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 3: residual product and two-sided quadratic form, H = 0.5, D = 10": {
+  "pass": true,
+  "detail": "width 5.91"
+ },
+ "Theorem 4: Schur ordering and determinant bound, H = 0.5, D = 10": {
+  "pass": true,
+  "detail": "0.0303 against 0.168 for all terms"
+ },
+ "Proposition 5: v^T R v <= rho y^T C^-1 y, H = 0.5, D = 10": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 3: residual product and two-sided quadratic form, H = 0.5, D = 16": {
+  "pass": true,
+  "detail": "width 0.593"
+ },
+ "Theorem 4: Schur ordering and determinant bound, H = 0.5, D = 16": {
+  "pass": true,
+  "detail": "0.00736 against 0.0273 for all terms"
+ },
+ "Proposition 5: v^T R v <= rho y^T C^-1 y, H = 0.5, D = 16": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 3: residual product and two-sided quadratic form, H = 0.55, D = 4": {
+  "pass": true,
+  "detail": "width 4.3e+4"
+ },
+ "Theorem 4: Schur ordering and determinant bound, H = 0.55, D = 4": {
+  "pass": true,
+  "detail": "4.25 against 9.22 for all terms"
+ },
+ "Proposition 5: v^T R v <= rho y^T C^-1 y, H = 0.55, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 3: residual product and two-sided quadratic form, H = 0.55, D = 10": {
+  "pass": true,
+  "detail": "width 126.0"
+ },
+ "Theorem 4: Schur ordering and determinant bound, H = 0.55, D = 10": {
+  "pass": true,
+  "detail": "0.47 against 2.15 for all terms"
+ },
+ "Proposition 5: v^T R v <= rho y^T C^-1 y, H = 0.55, D = 10": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 3: residual product and two-sided quadratic form, H = 0.55, D = 16": {
+  "pass": true,
+  "detail": "width 14.0"
+ },
+ "Theorem 4: Schur ordering and determinant bound, H = 0.55, D = 16": {
+  "pass": true,
+  "detail": "0.159 against 0.942 for all terms"
+ },
+ "Proposition 5: v^T R v <= rho y^T C^-1 y, H = 0.55, D = 16": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 3: residual product and two-sided quadratic form, H = 0.75, D = 4": {
+  "pass": true,
+  "detail": "width 2.72"
+ },
+ "Theorem 4: Schur ordering and determinant bound, H = 0.75, D = 4": {
+  "pass": true,
+  "detail": "0.113 against 0.324 for all terms"
+ },
+ "Proposition 5: v^T R v <= rho y^T C^-1 y, H = 0.75, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 3: residual product and two-sided quadratic form, H = 0.75, D = 10": {
+  "pass": true,
+  "detail": "width 0.287"
+ },
+ "Theorem 4: Schur ordering and determinant bound, H = 0.75, D = 10": {
+  "pass": true,
+  "detail": "0.0063 against 0.025 for all terms"
+ },
+ "Proposition 5: v^T R v <= rho y^T C^-1 y, H = 0.75, D = 10": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 3: residual product and two-sided quadratic form, H = 0.75, D = 16": {
+  "pass": true,
+  "detail": "width 0.0401"
+ },
+ "Theorem 4: Schur ordering and determinant bound, H = 0.75, D = 16": {
+  "pass": true,
+  "detail": "0.00103 against 0.00586 for all terms"
+ },
+ "Proposition 5: v^T R v <= rho y^T C^-1 y, H = 0.75, D = 16": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 3: residual product and two-sided quadratic form, H = 0.95, D = 4": {
+  "pass": true,
+  "detail": "width 7.6e+5"
+ },
+ "Theorem 4: Schur ordering and determinant bound, H = 0.95, D = 4": {
+  "pass": true,
+  "detail": "3.74 against 8.72 for all terms"
+ },
+ "Proposition 5: v^T R v <= rho y^T C^-1 y, H = 0.95, D = 4": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 3: residual product and two-sided quadratic form, H = 0.95, D = 10": {
+  "pass": true,
+  "detail": "width 1.28e+3"
+ },
+ "Theorem 4: Schur ordering and determinant bound, H = 0.95, D = 10": {
+  "pass": true,
+  "detail": "0.28 against 1.01 for all terms"
+ },
+ "Proposition 5: v^T R v <= rho y^T C^-1 y, H = 0.95, D = 10": {
+  "pass": true,
+  "detail": ""
+ },
+ "Theorem 3: residual product and two-sided quadratic form, H = 0.95, D = 16": {
+  "pass": true,
+  "detail": "width 357.0"
+ },
+ "Theorem 4: Schur ordering and determinant bound, H = 0.95, D = 16": {
+  "pass": true,
+  "detail": "0.05 against 0.151 for all terms"
+ },
+ "Proposition 5: v^T R v <= rho y^T C^-1 y, H = 0.95, D = 16": {
+  "pass": true,
+  "detail": ""
+ }
+}

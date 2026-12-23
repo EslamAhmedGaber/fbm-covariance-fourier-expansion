@@ -1,0 +1,9 @@
+{
+ "m": 32000,
+ "H": 0.75,
+ "M_IP": 258,
+ "f": 0.03,
+ "two_step_width": 48.67062458852888,
+ "determinant_penalty": 48.67056234979694,
+ "maximum_further_gain": 6.223873194244334e-05
+}

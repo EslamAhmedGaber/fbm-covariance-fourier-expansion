@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.8cm,top=1.6cm,bottom=1.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.45em}\pagestyle{empty}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+{\large\bfseries Related unpublished material supplied for editorial and peer review}\\[0.3em]
+\emph{For the manuscript ``CovFourier: Gaussian-process learning with two-sided evidence bounds for fractional Brownian motion''. Not for publication.}
+
+The two enclosed files are the companion manuscript ``CosChaos: a cosine Wiener chaos solver for stochastic differential equations driven by fractional Brownian motion'' by the same authors (E.~Ahmed, M.A.~El-Beltagy, A.~Etman, S.M.~Elnady), submitted to \emph{Chaos, Solitons \& Fractals} and not posted publicly, and its supplementary material. They are supplied in confidence so that the editor and the reviewers can check the results that CovFourier cites.
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \texttt{CosChaos\_submitted\_manuscript.pdf} (30 pages, line-numbered, as submitted).
+\item \texttt{CosChaos\_supplementary\_material.pdf} (46 pages). It refers to the proofs in the manuscript and develops consequences; CovFourier uses none of its results directly.
+\end{itemize}
+
+\textbf{Dependency map.} Numbers in the first two columns refer to CosChaos, those in the last two to CovFourier (S = its Supplementary Material). All results hold for $1/2\le H<1$.
+
+\smallskip
+{\small
+\begin{tabular}{@{}L{3.8cm}L{2.9cm}L{3.4cm}L{6.0cm}@{}}
+\toprule
+Result used & Location in CosChaos & Where CovFourier uses it & What CovFourier obtains from it\\
+\midrule
+Closed-form cosine Gram matrix $G_{kl}=\langle h_k,h_l\rangle_H$ (Kummer values) & Proposition~1(a), Section~2; proof in Appendix~A & Section~2; Algorithm~1 (Cholesky factor of $G_n$) & exact coordinates and exact residual energies of every linear observation (Theorem~1, Corollary~1, Proposition~1), hence every term of the interval (Theorem~2)\\[0.3em]
+Two-sided weighted cosine inequality, eq.~(8) & Lemma~3, Section~2; proof in Appendix~B & Sections~3 and~3.2; Proposition~S1 & decay orders and the feature count~(5) (Corollary~2); condition number at most 2 of the scaled cosine core, used by Algorithm~1\\[0.3em]
+Tail bound $\|g\|_H^2\le\Lambda_J\|g\|_{L^2}^2$ for $g\perp h_0,\dots,h_{J-1}$, eq.~(9) & Lemma~3, eq.~(9); proof in Appendix~B & Section~4.3; Appendix~A, proof of Theorem~3 & products by the residual covariance with a computable error bound (Theorem~3), used by the refined intervals, the predictive intervals (Theorem~4) and the decisions of Algorithm~2\\[0.3em]
+Near-best truncation $\tfrac12\mathcal T_J(f)\le e_J(f)^2\le\|f-S_Jf\|_H^2\le\mathcal T_J(f)$, $f\in L^{1/H}(0,T)$ & Section~2, paragraph after Lemma~3 & Section~3, eq.~(4); Section~S1 & two-sided error estimate for the pure cosine space and upper bounds for the enriched space (Corollary~2)\\[0.3em]
+Noise rate $\mathcal T_J(\mathbf 1_{[0,t)})\sim c\,J^{-2H}$, $c=c_H^\star T^{2H}/(2H\pi^{1+2H})$ & Section~2, paragraph after Lemma~3 & Corollary~2 (point values); Section~S1 & expected tail for random point designs, eq.~(S1), and the feature count for points\\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+\textbf{What is new in CovFourier.} The exact residual energies of arbitrary linear observations; the asymptotic-spectral moments; one moment matrix for all nested ranks; the two-sided interval for the evidence and the restricted likelihood with a sharpened quadratic term; its refinement by residual products; the predictive intervals; the enclosure of the grid maximiser and the decision rule that raises the rank only where intervals overlap; and all experiments. The collapsed lower bound itself is that of Titsias (2009, 2025), as stated in the manuscript.
+
+\textbf{Self-containedness.} CovFourier states each borrowed result with its assumptions where it is used and proves everything else in Section~4.2, Appendix~A and Supplementary Sections~S1--S3. It relies on CosChaos only for the proofs of Proposition~1 and Lemma~3 there (Appendices~A and~B of CosChaos); the last two rows follow from Lemma~3 in a few lines in CosChaos. No proof from CosChaos is repeated in CovFourier.
+\end{document}

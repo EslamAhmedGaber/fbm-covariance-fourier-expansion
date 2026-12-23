@@ -1,0 +1,38 @@
+{
+ "cosine Gram closed form against its integral": {
+  "pass": true,
+  "detail": "1.15e-41"
+ },
+ "Proposition 1: point and window moments": {
+  "pass": true,
+  "detail": "8.04e-41"
+ },
+ "window covariance and norm": {
+  "pass": true,
+  "detail": "1.15e-41"
+ },
+ "Proposition S1: spectrum in [1/2, 1], H = 0.501": {
+  "pass": true,
+  "detail": "('0.99818894', '1.0')"
+ },
+ "Proposition S1: spectrum in [1/2, 1], H = 0.75": {
+  "pass": true,
+  "detail": "('0.72038687', '1.0')"
+ },
+ "Proposition S1: spectrum in [1/2, 1], H = 0.99": {
+  "pass": true,
+  "detail": "('0.64037439', '1.0')"
+ },
+ "Schur constant H 2^{2-2H} T^{2H-1}": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 2: point-value tail constant, H = 0.55": {
+  "pass": true,
+  "detail": "1.0002894"
+ },
+ "Corollary 2: point-value tail constant, H = 0.9": {
+  "pass": true,
+  "detail": "1.0004848"
+ }
+}

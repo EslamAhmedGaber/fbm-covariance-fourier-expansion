@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Please cite this versioned research software when using the code or its numerical results."
 type: software
 title: "CovFourier: covariance-orthonormal Fourier expansions for fractional Brownian motion (research code)"
-version: "1.4.0"
-date-released: "2026-11-13"
+version: "1.5.0"
+date-released: "2026-12-23"
 authors:
   - family-names: Ahmed
     given-names: Eslam
@@ -14,7 +14,7 @@ authors:
   - family-names: Elnady
     given-names: Sroor M.
 repository-code: "https://github.com/EslamAhmedGaber/fbm-covariance-fourier-expansion"
-url: "https://github.com/EslamAhmedGaber/fbm-covariance-fourier-expansion"
+url: "https://github.com/EslamAhmedGaber/fbm-covariance-fourier-expansion/releases/tag/v1.5.0"
 abstract: "Covariance-orthonormal Fourier-type expansion for Wiener integrals of fractional Brownian motion (1/2 <= H < 1): closed-form covariance inner products, a stable matrix-free double-precision projection, numerical checks of the two-sided weighted cosine bounds, laws of quadratic functionals with two-sided bounds, measurement-design bounds, borehole design, and real-data studies with documented model limitations."
 keywords:
   - fractional Brownian motion

@@ -1,0 +1,5 @@
+Two-sided log-evidence intervals for fractional Brownian motion, without forming K
+All 64 800 tested intervals contained the dense reference value
+Rank-1016 intervals for 2000 windows are 0.00183 nats wide, against 0.0978 for CG
+One moment matrix serves every rank, so only overlapping candidates are refined
+One million windows in 5.3 min; 397 of 400 held-out camera rankings decided

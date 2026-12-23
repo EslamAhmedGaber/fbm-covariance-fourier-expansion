@@ -1,0 +1,21 @@
+sds: 1
+title: CovFourier from observations to a decision
+page: {preset: elsarticle-3p}
+layout: {engine: pinned}
+legend: {position: none}
+nodes:
+  - {id: obs, type: process, title: "Observations", eq: "y_i=I_H(F_i)+\\tau\\varepsilon_i", sub: "points, windows, kernels", own: true, at: [0, 0]}
+  - {id: mom, type: process, title: "Moments", eq: "b_{ik}=\\langle F_i,h_k\\rangle_H", sub: "$k<N$, computed once", own: true, right_of: obs, gap: 7.6}
+  - {id: feat, type: method, colour: blue, title: "Features, level $n$", eq: "K=\\Gamma_n\\Gamma_n^{\\top}+R_n", sub: "exact omitted variances", own: true, right_of: mom, gap: 7.6}
+  - {id: int, type: result, colour: blue, emphasis: hero, title: "Interval", eq: "L_n\\le\\ell\\le U_n", sub: "residual along the data", own: true, right_of: feat, gap: 7.6}
+  - {id: cand, type: process, title: "Candidates", sub: "Hurst indices $H$, scales $\\sigma,\\tau$", below: obs, gap: 9}
+  - {id: open, type: process, title: "Intervals overlap", sub: "double $n$; no new moments", below: feat, gap: 9}
+  - {id: out, type: result, colour: blue, title: "Ranking decided", sub: "sign of the exact difference", below: int, gap: 9}
+edges:
+  - {from: obs, to: mom}
+  - {from: cand, to: mom}
+  - {from: mom, to: feat}
+  - {from: feat, to: int}
+  - {from: int, to: out, label: "apart"}
+  - {from: int, to: open, label: "overlap"}
+  - {from: open, to: feat}

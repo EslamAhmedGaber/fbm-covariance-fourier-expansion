@@ -1,0 +1,50 @@
+{
+ "Corollary 1: R psd, |R_il| <= e_i e_l, H = 0.5": {
+  "pass": true,
+  "detail": ""
+ },
+ "Proposition 3: R_N <= R_(n,N) <= R_n, H = 0.5": {
+  "pass": true,
+  "detail": ""
+ },
+ "Proposition 3: monotone determinant, quadratic form and trace, H = 0.5": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 1: R psd, |R_il| <= e_i e_l, H = 0.55": {
+  "pass": true,
+  "detail": ""
+ },
+ "Proposition 3: R_N <= R_(n,N) <= R_n, H = 0.55": {
+  "pass": true,
+  "detail": ""
+ },
+ "Proposition 3: monotone determinant, quadratic form and trace, H = 0.55": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 1: R psd, |R_il| <= e_i e_l, H = 0.75": {
+  "pass": true,
+  "detail": ""
+ },
+ "Proposition 3: R_N <= R_(n,N) <= R_n, H = 0.75": {
+  "pass": true,
+  "detail": ""
+ },
+ "Proposition 3: monotone determinant, quadratic form and trace, H = 0.75": {
+  "pass": true,
+  "detail": ""
+ },
+ "Corollary 1: R psd, |R_il| <= e_i e_l, H = 0.95": {
+  "pass": true,
+  "detail": ""
+ },
+ "Proposition 3: R_N <= R_(n,N) <= R_n, H = 0.95": {
+  "pass": true,
+  "detail": ""
+ },
+ "Proposition 3: monotone determinant, quadratic form and trace, H = 0.95": {
+  "pass": true,
+  "detail": ""
+ }
+}

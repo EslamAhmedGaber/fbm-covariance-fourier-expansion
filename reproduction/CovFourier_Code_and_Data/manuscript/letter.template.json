@@ -1,0 +1,22 @@
+{
+ "sender": {"name": "Eslam Ahmed", "role": "Corresponding author", "address": ["Department of Engineering Mathematics and Physics", "Faculty of Engineering, Cairo University, Giza 12613, Egypt"], "email": "eslamahmed@eng.cu.edu.eg"},
+ "date": "23 December 2026",
+ "recipient": {"name": "The Editors", "journal": "Applied Mathematics and Computation"},
+ "title": "CovFourier: Gaussian-process learning with two-sided evidence bounds for fractional Brownian motion",
+ "salutation": "Dear Editors,",
+ "opening": "I am writing on behalf of the authors to submit our manuscript entitled “**{title}**” for consideration as a {article_type} in *{journal}*.",
+ "paragraphs_before": ["Window sensors, camera exposures and borehole thermometers record different linear functionals of one fractional Brownian path. CovFourier represents them in one covariance-orthonormal basis with exact omitted variances and computes an interval that contains the Gaussian-process log marginal likelihood without forming the covariance matrix. Competing models are separated by raising the rank only where their intervals overlap."],
+ "results": [
+  "We prove two-sided intervals for the log evidence, the restricted likelihood and held-out predictive scores, and a decision rule that never discards the best candidate. The moments computed for the highest rank serve every lower rank.",
+  "The interval contained the dense reference in all <<e1.n>> evaluations. For 2000 window averages at H = 0.75 and rank 1016 it was <<rk.W75.cf1016>> nats wide, against <<rk.W75.ip1016>> for uniform inducing points and <<rk.W75.cg1016>> for conjugate-gradient bounds that multiply by the covariance. For point values the conjugate-gradient bounds were <<rk.p.min>>–<<rk.p.max>> times narrower, which the paper states.",
+  "At 32 000 windows, CovFourier at rank 1024 took <<sc.all32>> s for an interval of <<sc.wall32>> nats; two conjugate-gradient iterations took <<sc.cg32>> s and left <<sc.wcg32>> nats. One million windows took <<st.min>> min and <<st.gib>> GiB on one thread of a laptop.",
+  "The retained Hurst indices contained the exact grid maximiser in all 300 simulated data sets, and <<cam.both.504>> of 400 held-out camera rankings were decided, all with the correct sign.",
+  "On observed records, river storage favoured persistent increments by at least <<riv.margin>> nats. For 690 boreholes under one surface history (37 814 readings), training and pooled evidence favoured H = ½ at every amplitude limit; with unrestricted amplitudes the held-out readings do not separate the candidates (spread <<jt.hefspread>> nats)."
+ ],
+ "paragraphs_after": [
+  "The paper combines analysis, algorithms and reproducible computation, which we believe fits the scope of the journal. The code, data, tests and stored results are attached as CovFourier_Code_and_Data.zip; the code is developed at https://github.com/EslamAhmedGaber/fbm-covariance-fourier-expansion .",
+  "The cosine Gram matrix, the weighted cosine inequality with its tail constant and the truncation results are taken from our companion manuscript “CosChaos: a cosine Wiener chaos solver for stochastic differential equations driven by fractional Brownian motion”, submitted to *Chaos, Solitons & Fractals* and not posted publicly. A copy with its supplementary material and a one-page map of the reused results is enclosed for the editor and reviewers only.",
+  "Funding, competing interests and generative-AI use are disclosed in the manuscript, which is not under consideration elsewhere."
+ ],
+ "parskip": "3pt"
+}

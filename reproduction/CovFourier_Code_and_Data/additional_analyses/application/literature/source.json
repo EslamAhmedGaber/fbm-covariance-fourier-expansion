@@ -1,0 +1,17 @@
+{
+  "title": "Statistics of camera-based single-particle tracking",
+  "author": "Andrew J. Berglund",
+  "journal": "Physical Review E",
+  "volume": 82,
+  "article": "011917",
+  "year": 2010,
+  "doi": "10.1103/PhysRevE.82.011917",
+  "source_pdf": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=905460",
+  "retrieved_from": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=905460",
+  "publisher": "https://journals.aps.org/pre/abstract/10.1103/PhysRevE.82.011917",
+  "filename": "Berglund_2010_camera_based_single_particle_tracking_NIST.pdf",
+  "pages": 9,
+  "bytes": 386830,
+  "sha256": "668c715c41712157c9277ba81f9ad934e46daf71ce6d1211b743fc634b134343",
+  "use": "Primary source for finite camera exposure and localisation noise in Brownian tracking. The simulated fractional alternative and numerical rankings are our present experiment."
+}
