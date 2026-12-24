@@ -1,0 +1,738 @@
+% CovFourier manuscript: one source, two layouts.
+%   one column (default):  pdflatex main.tex
+%   two columns:           pdflatex -jobname=main_two_column "\def\CFtwocolumn{1}\input{main}"
+\expandafter\ifx\csname CFtwocolumn\endcsname\relax
+  \documentclass[preprint,3p,11pt]{elsarticle}
+\else
+  \documentclass[final,5p,twocolumn]{elsarticle}
+\fi
+\newif\ifCFtwo
+\expandafter\ifx\csname CFtwocolumn\endcsname\relax\CFtwofalse\else\CFtwotrue\fi
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx,booktabs,array}
+\graphicspath{{figures/}{./}}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={CovFourier: Gaussian-process learning with two-sided evidence bounds for fractional Brownian motion},pdfauthor={Eslam Ahmed, Mohamed A. El-Beltagy, Ahmed Etman, Sroor M. Elnady}}
+\pdfstringdefDisableCommands{\def\corref#1{}}
+\biboptions{sort&compress}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\HH}{\mathcal{H}_H}
+\newcommand{\nn}[1]{\|#1\|_H}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_H}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\tr}{\operatorname{tr}}
+% full-width floats in two columns, ordinary floats in one column
+\ifCFtwo
+  \newenvironment{widefigure}[1][tbp]{\begin{figure*}[#1]\centering}{\end{figure*}}
+  \newenvironment{widetable}[1][tbp]{\begin{table*}[#1]\centering}{\end{table*}}
+  \newenvironment{widealgorithm}[1][tbp]{\begin{algorithm*}[#1]}{\end{algorithm*}}
+\else
+  \newenvironment{widefigure}[1][tbp]{\begin{figure}[#1]\centering}{\end{figure}}
+  \newenvironment{widetable}[1][tbp]{\begin{table}[#1]\centering}{\end{table}}
+  \newenvironment{widealgorithm}[1][tbp]{\begin{algorithm}[#1]}{\end{algorithm}}
+\fi
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dbltopfraction}{0.9}\renewcommand{\dblfloatpagefraction}{0.8}
+\setlength{\emergencystretch}{3em}
+\ifCFtwo\raggedbottom\fi
+\makeatletter
+\def\ps@pprintTitle{\let\@oddhead\@empty\let\@evenhead\@empty
+ \def\@oddfoot{\footnotesize\itshape\hfill Preprint submitted to \ifx\@journal\@empty Elsevier\else\@journal\fi\hfill\today}\let\@evenfoot\@oddfoot}
+\makeatother
+\journal{Applied Mathematics and Computation}
+
+\AddToHook{env/table/begin}{\setlength{\belowcaptionskip}{4pt}}
+\AddToHook{env/table*/begin}{\setlength{\belowcaptionskip}{4pt}}
+\begin{document}
+\begin{frontmatter}
+\title{CovFourier: Gaussian-process learning with two-sided evidence bounds for fractional Brownian motion}
+\author[a]{Eslam Ahmed}
+\author[a]{Mohamed A. El-Beltagy}
+\author[a]{Ahmed Etman}
+\author[a,b,c]{Sroor M. Elnady\corref{cor1}}
+\ead{sroor2016@eng.cu.edu.eg}
+\cortext[cor1]{Corresponding author}
+\affiliation[a]{organization={Department of Engineering Mathematics and Physics,
+Faculty of Engineering, Cairo University},city={Giza},postcode={12613},country={Egypt}}
+\affiliation[b]{organization={School of Aeronautics and Astronautics, Zhejiang University},
+city={Hangzhou},postcode={310027},country={China}}
+\affiliation[c]{organization={Center for Research on Microgrids (CROM), Huanjiang Laboratory},
+city={Zhuji, Shaoxing},postcode={311800},country={China}}
+
+\begin{abstract}
+Window sensors, camera exposures and borehole thermometers record different linear functionals of one path. For fractional Brownian motion with Hurst index $1/2\le H<1$, CovFourier computes an interval that contains the Gaussian-process log marginal likelihood without forming the covariance matrix. All observations share one covariance-orthonormal basis with exact omitted variances, and a bound on the residual variance along the data direction supplies the upper end. Moments for the highest rank serve every lower rank. Candidates are therefore separated by raising the rank only where intervals overlap, and each decision has the sign of the exact difference. The interval contained the dense reference in all <<e1.n>> evaluations. For $2000$ window averages at $H=0.75$ and rank $1016$ it was <<rk.W75.cf1016>>~nats wide, <<rk.W75.f1016>> times narrower than conjugate-gradient bounds that multiply by the covariance (<<rk.W75.cg1016>>); uniform inducing points gave <<rk.W75.ip1016>>. For $8000$ windows, setup and one evaluation at rank $1024$ were <<sc.f8>> times faster than dense Cholesky (<<sc.all8>> against <<sc.dense8>>~s). For point values conjugate-gradient bounds stayed narrower. The exact grid maximiser of $H$ was retained in all $300$ simulated data sets. One million windows took <<st.min>>~min and <<st.gib>>~GiB at rank $1024$. With both scores bounded, <<cam.both.504>> of $400$ held-out camera rankings were decided. River storage favoured persistent increments by at least <<riv.margin>>~nats. For $690$ boreholes under one surface history ($37\,814$ readings), training and pooled evidence favoured $H=1/2$ at every tested amplitude limit; with unrestricted amplitudes the held-out scores differed by less than <<jt.hefspread>>~nats.
+\end{abstract}
+
+\begin{keyword}
+fractional Brownian motion \sep Gaussian processes \sep sparse variational inference \sep marginal likelihood \sep Hurst index \sep covariance ordering \sep long memory
+\MSC[2020] 60G22 \sep 62M20 \sep 65C20 \sep 62F15 \sep 65F30
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}\label{sec:intro}
+A window sensor records an average of a path, a camera pixel integrates it over an exposure, and a borehole thermometer records a depth-dependent average of the surface-temperature history. Each observation retains information about the persistence of the path but weights its history differently. For fractional Brownian motion (fBm) $B_H$ with Hurst index $1/2\le H<1$ \cite{MandelbrotVanNess1968}, all three are Wiener integrals $I_H(F_i)=\int_0^TF_i\,dB_H$ with covariance $K_{il}=\ip{F_i}{F_l}$. Gaussian-process regression \cite{RasmussenWilliams2006} compares candidate values of $H$ through the log marginal likelihood, or log evidence, $\ell$. A dense evaluation costs $O(m^2)$ memory and $O(m^3)$ time for $m$ observations, and a general pair of functionals needs a double integral for each covariance entry. The decision, however, needs $\ell$ only accurately enough to separate candidates. CovFourier computes an interval containing $\ell$. When one candidate's lower bound exceeds another's upper bound, their ranking is settled; when the intervals overlap, the rank is raised for those candidates only.
+
+Low-rank Gaussian processes replace $K$ by a rank-$D$ representation \cite{QuinoneroCandela2005,Bauer2016}. With inducing points \cite{Titsias2009} or inter-domain features \cite{LazaroGredilla2009,Wu2021}, the collapsed variational objective bounds $\ell$ from below \cite{Titsias2009,Titsias2025}, and the trace of the omitted covariance gives an upper bound \cite{Titsias2014,Burt2020}. A single trace treats all observation directions alike, even when the omitted covariance contributes little along the direction used by the likelihood. Conjugate-gradient (CG) bounds tighten both sides with products by the exact matrix $K$ \cite{Artemev2021}, building on iterative Krylov inference \cite{Gardner2018}. Recent work adds structured posteriors \cite{Bui2025}, geometry-aware blocks \cite{Hoxha2026} and spectral or directional corrections \cite{Xun2026} to the variational approximation, and computation-aware inference carries the numerical error into the posterior \cite{Wenger2024}. The fully independent training conditional (FITC) approximation \cite{SnelsonGhahramani2006}, hierarchical-matrix factorisations \cite{Ambikasaran2016} and Vecchia approximations \cite{KatzfussGuinness2021} are fast but return no two-sided evidence interval. Spectral features and convergence results for stationary covariances \cite{RahimiRecht2007,Hensman2018,SolinSarkka2020,Burt2019,Burt2020} do not apply to the nonstationary covariance of fBm. Classical long-memory estimators (Whittle, wavelet and discrete-variation methods \cite{Beran2013,AbryVeitch1998,Coeurjolly2001}), composite likelihoods for fractional processes \cite{FourreauGarcin2026} and circulant embedding \cite{WoodChan1994} work with point values or regularly sampled increments. Karhunen--Lo\`eve asymptotics \cite{ChiganskyKleptsyna2018} and Markovian approximations of fBm \cite{Carmona2000,AbiJaberElEuch2019,Harms2021} represent the path or its kernel without exact residual energies for arbitrary linear functionals.
+
+For $1/2<H<1$, Igl\'oi \cite{Igloi2005} gives a rate-optimal trigonometric expansion of the fBm path, and our observations are linear functionals of that path. For fixed $H$, time horizon $T$ and rank $D$, CovFourier represents every observation in one covariance-orthonormal basis chosen before the data are seen; its cosine core comes from the closed-form Gram matrix of \cite[Proposition~1]{AhmedCosChaos}. Collecting the coordinates in $\Gamma$ gives
+\begin{equation}\label{eq:sandwich}
+K=\Gamma\Gamma^\top+R,\qquad R\succeq0,\qquad R_{ii}=e_i^2,
+\end{equation}
+where $e_i^2$ is the variance omitted from observation $i$, computed exactly. The retained coordinates are inter-domain inducing variables with $K_{uu}=I_D$ and $K_{fu}=\Gamma$, and $R$ is the prior conditional covariance. The cosine representation also gives products by $R$ and bounds the residual variance along the data direction, both without forming $K$. With the features held fixed, the directional bound lowers the median distance of the upper end from $\ell$ from <<e1.trace258>> to <<e1.dir258>>~nats for $2000$ window averages at $H=0.75$ and $D=258$ (Section~\ref{sec:xbr}). The ratio $\rho=\tr R/\tau^2$ of residual energy to noise variance bounds the expected lower-bound gap under the model and guides the choice of rank before observing the data.
+
+Figure~\ref{fig:idea} shows the method on one path observed through $2000$ window averages with $H=0.75$ and noise standard deviation $\tau=0.03\,\mathrm{sd}$, where $\mathrm{sd}^2$ is the mean prior variance. Panel~(a) shows every tenth observation as a segment over its window. Panel~(b) plots the distance of both interval ends from the exact $\ell$: the CovFourier interval is <<id.w254>>~nats wide with $254$ features and <<id.w1016>>~nats with $1016$, whereas uniform inducing points of rank $1016$ leave <<id.ip1016>>~nats, almost all of it from the trace upper bound. Panel~(c) applies the decision rule to $50$ candidate Hurst indices, profiled over scale and noise. A candidate is discarded when its upper end lies below the largest lower end. The rule keeps <<id.k0>>, <<id.k1>>, <<id.k2>> and <<id.k3>> candidates at $127$, $254$, $508$ and $1016$ features, all from one moment matrix per candidate, and the last survivor is the maximiser $0.75$ of the exact evidence. Figure~\ref{fig:method} summarises the computation.
+
+\begin{widefigure}[tbp]\centering
+\includegraphics[width=\textwidth]{Figure_1.pdf}
+\caption{Evidence intervals for $2000$ window averages of one path with $H=0.75$: observations, distance of both ends from the exact value, and candidate Hurst indices kept as the rank grows.}\label{fig:idea}
+\end{widefigure}
+
+\begin{widefigure}[tbp]\centering
+\includegraphics[width=\textwidth]{Figure_2.pdf}
+\caption{CovFourier from observations to a decision. The covariance moments are computed once per candidate; only overlapping intervals are recomputed at a higher level $n$.}\label{fig:method}
+\end{widefigure}
+
+\paragraph{Contributions}
+\begin{enumerate}
+\item[(i)] Closed-form coordinates and exact residual energies for point values and window averages, the corresponding computable quantities for sampled kernels, and feature counts fixed before the data by the regularity of the observations (Sections~\ref{sec:coords} and~\ref{sec:orders}). The moments computed for $N$ features give the coordinates of every lower rank (Proposition~\ref{prop:nested}).
+\item[(ii)] Two-sided intervals for the log evidence, the restricted likelihood and the predictive score of a held-out block, without products by $K$ (Theorems~\ref{thm:bracket}--\ref{thm:pred}). The residual acts through explicit cosine series, with a computed bound for the part beyond them, so conjugate-gradient refinements also avoid $K$.
+\item[(iii)] A procedure that separates candidates by raising the rank only where intervals overlap. Its decisions have the sign of the exact difference, and it ends whenever the exact scores differ (Proposition~\ref{prop:separate}).
+\item[(iv)] Experiments with dense references (Section~\ref{sec:exp}). The interval held in all <<e1.n>> evaluations. For window averages and heat kernels at ranks near $256$ and $1016$ it was <<rk.ws.min>>--<<rk.ws.max>> times narrower than CG bounds that multiply by $K$ with an inducing-point preconditioner; for point values those bounds were <<rk.p.min>>--<<rk.p.max>> times narrower. The intervals estimate $H$, process $10^6$ windows, decide <<cam.both.504>> of $400$ held-out camera rankings, and compare memory models for rivers and for $690$ boreholes coupled by one surface history.
+\end{enumerate}
+
+The companion paper provides the cosine Gram matrix \cite[Proposition~1]{AhmedCosChaos}, the weighted cosine inequality and its tail constant \cite[Lemma~3, (8)--(9)]{AhmedCosChaos}, and the consequences stated there for near-best classical truncation on $L^{1/H}(0,T)$ and the $J^{-2H}$ truncated-noise order, with proofs in \cite[Appendices~A--B]{AhmedCosChaos}. Here these ingredients supply the functional coordinates and the residual bounds needed for evidence comparisons. Table~\ref{tab:compare} identifies the corresponding ingredients for other sparse methods.
+
+Section~\ref{sec:coords} constructs the coordinates and residual energies, Section~\ref{sec:orders} gives the feature counts and the stable algorithm, Section~\ref{sec:bracket} turns the residual into an interval and a decision rule, Section~\ref{sec:exp} reports the experiments, and Section~\ref{sec:concl} concludes. Theorem~\ref{thm:bracket} is proved in Section~\ref{sec:interval} and the other proofs are in \ref{app:proofs}.
+
+\section{Coordinates and exact residual energies}\label{sec:coords}
+This section gives every observation coordinates in one covariance-orthonormal basis and computes the variance they leave out (Theorem~\ref{thm:general}, Corollary~\ref{cor:order}); for point values and window averages both have closed forms (Proposition~\ref{prop:moments}).
+
+\subsection{Covariance norm and cosine system}
+Let $1/2\le H<1$, $\beta=2H-1$ and $T>0$. For $f,g\in L^{1/H}(0,T)$ and $H>1/2$,
+\begin{equation}\label{eq:ip}
+\ip fg=H\beta\int_0^T\!\!\int_0^T f(u)g(v)|u-v|^{\beta-1}\,du\,dv,
+\end{equation}
+and $\ip fg=\int_0^Tfg$ at $H=1/2$. Let $\HH$ be the completion of the step functions in this inner product \cite{PipirasTaqqu2000,Nualart2006}. The Wiener integral $I_H$ is an isometry from $\HH$ into $L^2(\Omega)$: $\E[I_H(f)I_H(g)]=\ip fg$. A point value is $B_H(t)=I_H(\mathbf 1_{[0,t)})$; a window average $w^{-1}\int_a^bB_H$ is $I_H(F)$ with the ramp $F=\mathbf 1_{[0,a)}+(b-\cdot)w^{-1}\mathbf 1_{[a,b)}$, $w=b-a$.
+
+Put $h_0=T^{-1/2}$, $h_k=\sqrt{2/T}\cos(\omega_kt)$, $\omega_k=k\pi/T$, the classical coefficients $a_k(f)=\int_0^Tfh_k$ and the covariance moments $b_k(f)=\ip f{h_k}$. The Gram matrix $G_{kl}=\ip{h_k}{h_l}$ has a closed form in the values $M_\beta(k\pi)$ of the Kummer function \cite[Section~13.2]{DLMF} $M_\beta(x)={}_1F_1(\beta;\beta+1;ix)$ \cite[Proposition~1]{AhmedCosChaos}; its entries vanish when $k+l$ is odd. We write $G_N$ for its leading $N\times N$ block, $c_H^\star=\Gamma(2H+1)\sin(\pi H)$, $w_k=c_H^\star\omega_k^{1-2H}$ and
+\ifCFtwo
+\begin{gather}
+\cT_J(f)=\sum_{k\ge J}w_ka_k(f)^2,\label{eq:Lambda}\\
+\Lambda_J=c_H^\star T^{2H-1}(J\pi)^{1-2H}.\notag
+\end{gather}
+\else
+\begin{equation}\label{eq:Lambda}
+\cT_J(f)=\sum_{k\ge J}w_ka_k(f)^2,\qquad \Lambda_J=c_H^\star T^{2H-1}(J\pi)^{1-2H}.
+\end{equation}
+\fi
+
+\subsection{One expansion for all observations}
+\begin{definition}[CovFourier expansion]\label{def:cf}
+The raw sequence is $\phi_0=h_0$, $\phi_1=t/T$, $\phi_2=(t/T)^2$, $\phi_{k+2}=h_k$ ($k\ge1$), and $\cV_D=\mathrm{span}\{\phi_0,\dots,\phi_{D-1}\}$. With the Cholesky factorisation $A_D=(\ip{\phi_i}{\phi_j})_{i,j<D}=C_DC_D^\top$, the basis is $v=C_D^{-1}\phi$, and the coordinates of $f\in\HH$ are $\gamma_j(f)=\ip f{v_j}$, $j<D$.
+\end{definition}
+The basis is nested, depends on $H$ and $T$ but not on the observations, and $\cV_D=\cC_n\oplus\mathrm{span}\{t,t^2\}$ with $n=D-2$ and $\cC_n=\mathrm{span}\{h_0,\dots,h_{n-1}\}$.
+
+\begin{theorem}[Expansion]\label{thm:general}
+$(v_j)_{j\ge0}$ is an orthonormal basis of $\HH$. For $f\in\HH$, $f=\sum_j\gamma_j(f)v_j$ in $\HH$ and, with $P_D$ the covariance-orthogonal projection onto $\cV_D$,
+\[
+e_D(f)^2:=\nn{f-P_Df}^2=\nn f^2-\sum_{j<D}\gamma_j(f)^2\longrightarrow0 .
+\]
+The variables $Z_j=I_H(v_j)$ are independent standard normal, $I_H(f)=\sum_j\gamma_j(f)Z_j$ in $L^2(\Omega)$, and for $f_1,\dots,f_m\in\HH$ the residuals $r_i=I_H(f_i-P_Df_i)$ are jointly Gaussian and independent of $(Z_j)_{j<D}$.
+\end{theorem}
+The proof is in \ref{app:proofs}.
+
+For every $D$, $\sum_{j<D}\gamma_j(f)Z_j=I_H(P_Df)=\E[I_H(f)\mid Z_0,\dots,Z_{D-1}]$: the truncated integral is a conditional expectation, and its error has variance $e_D(f)^2$. No single rate holds on all of $\HH$, since $\sup_{\nn f\le1}\nn{f-P_Df}=1$ (take $f=v_D$); rates need regularity classes (Section~\ref{sec:orders}).
+
+\begin{corollary}[Covariance ordering]\label{cor:order}
+Let $f_1,\dots,f_m\in\HH$, let $\Gamma\in\R^{m\times D}$ have the rows $\gamma_{0:D-1}(f_i)$, $K_{il}=\ip{f_i}{f_l}$ and $e_i=e_D(f_i)$. Then $K=\Gamma\Gamma^\top+R$ with $R\succeq0$, $R_{ii}=e_i^2$ and $|R_{il}|\le e_ie_l$; for every $u\in\R^m$, $u^\top Ru=\nn{\sum_iu_i(f_i-P_Df_i)}^2$.
+\end{corollary}
+The proof is in \ref{app:proofs}. Every evidence bound below rests on this decomposition. Its value is that both sides are returned by the method: $\Gamma$ and the exact diagonal of $R$.
+
+\subsection{Closed-form coordinates}
+Coordinates need the moments $b_k(f)$ for $k<N$ with $N=4n$: the cosine part is $C^{-1}$-whitened, and the two polynomial directions are finite cosine sums of length $N$ (Section~\ref{sec:stable}). For point values and window averages the moments have closed forms.
+
+\begin{proposition}[Moments of point values and window averages]\label{prop:moments}
+Let $1/2\le H<1$, $0\le t\le T$, $0\le a<b\le T$, $w=b-a$, $k\ge1$, $\omega=\omega_k$ and $P_k=\sqrt{2/T}\,T^{\beta+1}\mathrm{Re}\,M_{\beta+1}(\omega T)/(\beta+1)$, where $M_a(x)={}_1F_1(a;a+1;ix)$. Then
+\ifCFtwo
+\begin{align*}
+b_k(\mathbf 1_{[0,t)})&=H\Big[P_k+\sqrt{2/T}\,\mathrm{Re}\,e^{i\omega t}\,\frac{\Delta(t)}{\beta+1}\Big],\\
+b_k(F_{a,b})&=H\Big[P_k+\sqrt{\frac2T}\,\mathrm{Re}\frac{J(b)-J(a)+J_2(b)-J_2(a)}{(\beta+1)(b-a)}\Big],
+\end{align*}
+with $\Delta(t)=t^{\beta+1}M_{\beta+1}(-\omega t)-(T-t)^{\beta+1}M_{\beta+1}(\omega(T-t))$,
+\else
+\begin{align*}
+b_k(\mathbf 1_{[0,t)})&=H\Big[P_k+\sqrt{2/T}\,\mathrm{Re}\,e^{i\omega t}\frac{t^{\beta+1}M_{\beta+1}(-\omega t)-(T-t)^{\beta+1}M_{\beta+1}(\omega(T-t))}{\beta+1}\Big],\\
+b_k(F_{a,b})&=H\Big[P_k+\sqrt{2/T}\,\mathrm{Re}\frac{J(b)-J(a)+J_2(b)-J_2(a)}{(\beta+1)(b-a)}\Big],
+\end{align*}
+\fi
+with $J(c)=e^{i\omega c}c^{\beta+2}M_{\beta+2}(-\omega c)/(\beta+2)$ and $J_2(c)=e^{i\omega c}(T-c)^{\beta+2}M_{\beta+2}(\omega(T-c))/(\beta+2)$; the moments of order $0$, the norms and the covariances are elementary:
+\ifCFtwo
+\begin{gather*}
+\nn{F_{a,b}}^2=\frac{b^{2H+1}-a^{2H+1}}{(2H+1)w}-\frac{w^{2H}}{(2H+1)(2H+2)},\\
+\nn{\mathbf 1_{[0,t)}}^2=t^{2H}.
+\end{gather*}
+\else
+\[
+\nn{F_{a,b}}^2=\frac{b^{2H+1}-a^{2H+1}}{(2H+1)w}-\frac{w^{2H}}{(2H+1)(2H+2)},\qquad \nn{\mathbf 1_{[0,t)}}^2=t^{2H}.
+\]
+\fi
+\end{proposition}
+The proof (integration of $\partial_uR_H(c,u)$ against $h_k$, then over the window) is in \ref{app:proofs}; the cross-covariances of point values and windows are listed there as well. Each moment costs a few Kummer evaluations, and the residual energies $e_i^2=\nn{F_i}^2-|\gamma_i|^2$ are exact.
+
+\paragraph{Fast asymptotic--spectral moment evaluation} Direct evaluation of Proposition~\ref{prop:moments} performs complex power and recurrence operations for every $(i,k)$ pair. For $1/2<H<1$, however, the large-argument decomposition $M_a(x)=A_a(x)+e^{ix}B_a(x)$ ($|x|>56$, where $a=2H$ for points and $a=2H+1$ for windows) separates cleanly under the upward recurrence from $a_0=2H-1$: the endpoint powers $c^a(\omega_kc)^{-a}=\omega_k^{-a}$ and complex phases $e^{\pm i\omega_kc}$ cancel in the leading term, recovering the exact spectral multiplier $c_H^\star\omega_k^{1-2H}a_k(F_i)$. Truncating the remaining series gives a real BLAS-3 product $UV$. For $|x|\ge200$ its rank is at most $10$ for points and $12$ for windows. For $56<|x|<200$ the corresponding bounds are $18$ and $20$. The product requires only real arithmetic. For $|x|\le56$, $M_a(x)$ is evaluated from a piecewise Chebyshev table with $18$ coefficients per piece (degree at most $17$) built in ${\sim}3$~ms per order via $64$-node Gauss--Jacobi quadrature of $M_a(x)=a\int_0^1 s^{a-1}e^{ixs}\,ds$ ($a\ge1$). Sorting observations by their distance to $\{0,T\}$ confines the small-argument branch to a thin strip near the endpoints. Against $50$-digit evaluations of Proposition~\ref{prop:moments}, this scheme agrees to an absolute $1.7\times10^{-15}$ for points, $1.6\times10^{-14}$ for benchmark windows and $1.2\times10^{-12}$ for daily windows of width $1/12\,418$. On one thread and the same inputs, it computed the window moments <<ms.x2>> times faster than the direct formulas for the $2000$ windows of Section~\ref{sec:xcmp} and <<ms.x16>> times faster for $16\,000$ windows (Supplementary Section~<<S:sec:s6>>).
+
+For an integrand given by its values, the endpoint-corrected cosine stage represents it as $f_N=\sum_{k<N}\hat a_kh_k+c_1t/T+c_2(t/T)^2$; then $b(f_N)=G_N\hat a+c_1\mu_1+c_2\mu_2$ with the closed-form polynomial moments $\mu_j$, evaluated in $O(N\log N)$ operations by one FFT convolution with the structure of $G_N$. Coordinates, residual energies and covariances are exact for $f_N$, so the interval of Section~\ref{sec:bracket} bounds the evidence of the model with these represented integrands. For the heat-conduction kernels used below, the representation at $N=8192$ agrees with an independent quadrature of \eqref{eq:ip} for the continuum integrands to $1.7\times10^{-10}$ in absolute value of the covariance entries (largest entry $0.81$). The rate at which residual energy falls with the feature count now determines the cost of meeting a specified tolerance.
+
+\section{Decay orders and stable computation}\label{sec:orders}
+How many features make the residual energies small, and can the basis be computed stably in double precision? Both answers follow from the weighted cosine inequality of the companion paper.
+
+\subsection{Orders and feature counts}
+The two-sided weighted cosine inequality of the companion paper \cite[Lemma~3]{AhmedCosChaos} states, for $1/2\le H<1$, that $\frac12\sum_{k\ge1}w_ka_k^2\le\nn{\sum_{k\ge0}a_kh_k}^2$ for all square-summable $(a_k)$, that $\nn{\sum_{k\ge1}a_kh_k}^2\le\sum_{k\ge1}w_ka_k^2$, and that $\nn g^2\le\Lambda_J\|g\|_{L^2}^2$ whenever $g$ is $L^2$-orthogonal to $h_0,\dots,h_{J-1}$. It gives near-best truncation, $\frac12\cT_J(f)\le e^{\cC}_J(f)^2\le\cT_J(f)$ for the best error $e^{\cC}_J$ in $\cC_J$ \cite[after Lemma~3]{AhmedCosChaos}. Since $\cV_D\supseteq\cC_n$,
+\ifCFtwo
+\begin{equation}\label{eq:eTn}
+\begin{gathered}
+e_D(f)^2\le\cT_n(f),\\
+e_D(f)^2\le\cT_n(f-p)\ \ \text{for every quadratic } p,
+\end{gathered}
+\end{equation}
+\else
+\begin{equation}\label{eq:eTn}
+e_D(f)^2\le\cT_n(f),\qquad e_D(f)^2\le\cT_n(f-p)\ \ \text{for every quadratic } p,
+\end{equation}
+\fi
+the second because $\cV_D$ contains $\cC_n+\mathrm{span}\{t,t^2\}$.
+
+\begin{corollary}[Orders and feature counts]\label{cor:orders}
+Let $1/2\le H<1$, $\tau>0$ and $\varepsilon>0$. For $0<t<T$, $\cT_n(\mathbf 1_{[0,t)})\sim c_H^\star T^{2H}n^{-2H}/(2H\pi^{1+2H})$ \cite[after Lemma~3]{AhmedCosChaos}. For a window of width $w$ in the interior, $\cT_n(F_{a,b})=O(w^{-2}n^{-2H-2})$, and for an integrand $f\in C^4[0,T]$, the endpoint-corrected tail $\cT_n(f-p_f)$ is $O(n^{-2H-6})$, where $p_f$ is the quadratic matching $f'(0)$ and $f'(T)$. Consequently, for $m$ observations of one class with residual energies $e_i^2\le\vartheta_i n^{-\alpha}$, the ratio $\rho=\sum_ie_i^2/\tau^2$ is below $\varepsilon$ as soon as
+\begin{equation}\label{eq:Dcount}
+D\ge2+\Big(\frac{\sum_i\vartheta_i}{\tau^2\varepsilon}\Big)^{1/\alpha},
+\end{equation}
+with $\alpha=2H$ for points, $2H+2$ for windows and $2H+6$ for smooth kernels.
+\end{corollary}
+The proof is in \ref{app:proofs}; the constants for designs drawn at random are in the Supplementary Material (Section~<<S:sec:s2>>). The near-best inequality bounds the squared error at a fixed rank in the pure cosine space from both sides. Its upper bound carries over to the enriched space. Equation~\eqref{eq:Dcount} gives a sufficient feature count under the stated power-law envelope. Section~\ref{sec:xfc} tests a count predictor based on the weighted tail.
+
+\subsection{Stable computation}\label{sec:stable}
+The raw Gram matrix $A_D$ of Definition~\ref{def:cf} is ill-conditioned: its condition number grows at least like $D^{2H+2}$, because the polynomial directions are almost in the span of the cosines. The cosine block alone is well conditioned: after elimination of the constant mode and scaling by the weights $w_k$, its condition number is at most $2$ for every $n$, by the two-sided inequality (Supplementary Material, Section~<<S:sec:s3>>). Algorithm~\ref{alg:main} therefore never factors $A_D$. It whitens the cosines with the Cholesky factor $L_n$ of $G_n$ and represents the two polynomial directions by their $G$-orthogonal residuals in $N=4n$ cosines, orthonormalised as a two-column block. The implementation then updates that block twice to remove residual cross inner products with the whitened cosines. At $H=0.75$ and $n=256$, the largest such inner product falls from $1.05\times10^{-11}$ to $5.35\times10^{-17}$.
+
+\begin{widealgorithm}
+\caption{CovFourier features for $m$ observations}\label{alg:main}
+\begin{algorithmic}[1]
+\Require $H$, $T$, $n$, $N=4n$; moments $b(F_i)\in\R^N$ and norms $\nn{F_i}^2$ (Proposition~\ref{prop:moments} or the sampled rule)
+\State $G_n=L_nL_n^\top$ (closed form \cite[Prop.~1]{AhmedCosChaos}); $q_j\gets$ classical coefficients of $(t/T)^j$, $j=1,2$, length $N$
+\State $E\gets$ embedding of the first $n$ coefficients in $\mathbb R^N$, \quad $W\gets[q_1,q_2]$
+\For{$k=0,1,2$} \Comment{initial projection and two corrections of the current block}
+\State $W\gets W-EG_n^{-1}E^\top G_NW$ using the factors of $G_n$
+\State $S\gets W^\top G_N W$; $U\gets\operatorname{chol}_{\rm upper}((S+S^\top)/2)$; $W\gets WU^{-1}$
+\EndFor
+\State $[d_1,d_2]\gets W$
+\State $\Phi\gets[L_n^{-\top}\ \text{(padded)},\ d_1,\ d_2]\in\R^{N\times D}$ \Comment{cosine coefficients of the basis}
+\For{each observation $i$ (in chunks)}
+\State $\gamma_i\gets\Phi^\top b(F_i)$; \quad $e_i^2\gets\nn{F_i}^2-|\gamma_i|^2$
+\EndFor
+\State \Return $\Gamma=(\gamma_i^\top)$, $e^2$, and $\Phi$ for Theorem~\ref{thm:residual}
+\end{algorithmic}
+\end{widealgorithm}
+
+The computed family is orthonormal to $\max|\Phi^\top G_N\Phi-I|\le3.1\times10^{-15}$ for $n\le1024$ and the three Hurst indices tested, so the ordering \eqref{eq:sandwich} holds for the computed coordinates to rounding. The Kummer values and the direct moments of Proposition~\ref{prop:moments} agree with 50-digit evaluations of the same formulas to a relative $1.3\times10^{-14}$ for $|x|\le4096\pi$ and to an absolute $9.4\times10^{-15}$ (points and windows, $k\le4095$, $H\in\{0.55,0.75,0.95\}$). The cost is $O(n^3)$ once per $(H,n)$, $O(mN)$ Kummer evaluations for the moments and $O(mD^2)$ for the projections; memory is $O(mD)$, or $O(N\cdot\text{chunk}+D^2)$ when the observations are streamed. Figure~\ref{fig:rates}(a--c) reports mean residual energies for 2000 observations at $\tau=0.03\,\mathrm{sd}$, with the three decay orders drawn below the data. The heat kernels approach their order only at the largest ranks, where the guide assumes ideal enrichment. Panel~(d) compares measured and predicted feature counts (Section~\ref{sec:xfc}).
+
+\paragraph{The computed space} Algorithm~\ref{alg:main} represents $t$ and $t^2$ by their first $N$ cosine coefficients. It therefore computes an orthonormal basis of
+\[
+\cV_{n,N}=\cC_n\oplus\mathrm{span}\{S_Nt,\;S_Nt^2\}\subset\cC_N,
+\]
+with $S_N$ the classical cosine truncation, rather than of $\cV_D$ itself, and every coordinate and residual energy reported below is exact for $\cV_{n,N}$. Corollary~\ref{cor:order} and the results of Section~\ref{sec:bracket} use only the covariance-orthogonal projection and $\cV_{n,N}\subset\cC_N$, so they apply to $\cV_{n,N}$. Since $\cV_{n,N}\supseteq\cC_n$, the first bound in \eqref{eq:eTn} holds for $\cV_{n,N}$, and the orders for points and windows give upper bounds for the computed space as well. For a quadratic $p$, $S_n(f-p)+S_Np\in\cV_{n,N}$, so the residual $\hat e_{n,N}$ in $\cV_{n,N}$ satisfies
+\begin{equation}\label{eq:enrich}
+\hat e_{n,N}(f)\le\sqrt{\cT_n(f-p)}+\sqrt{\cT_N(p)} .
+\end{equation}
+The second term is the finite-enrichment error. For $p=p_f$, the quadratic with the end slopes of $f$, it is of order $N^{-H-1}(|f'(0)|+|f'(T)|)$ (Supplementary Material, Section~<<S:sec:s2>>). With $N=4n$ it decays at the window order with the factor $4^{-H-1}$, and it vanishes when $f'(0)=f'(T)=0$. The order $2H+6$ of Corollary~\ref{cor:orders} holds for $\cV_D$, and for $\cV_{n,N}$ when $N$ grows like $n^{(H+3)/(H+1)}$. For $f(t)=t$ at $H=\frac12$ the ideal space has zero error and $\cV_{n,N}$ has omitted cosine tail energy $4.2\times10^{-7}$ at $N=32$. The cosine part of the computed basis is nested in $n$; its two polynomial directions are recomputed with $N$.
+
+\begin{widefigure}[tbp]\centering
+\includegraphics[width=\textwidth]{Figure_3.pdf}
+\caption{Residual energy of $2000$ observations against the number of features for (a--c) three observation classes, with the orders of Corollary~\ref{cor:orders} dotted, and (d) measured against predicted feature counts; the band marks factors of two.}\label{fig:rates}
+\end{widefigure}
+
+\subsection{One set of moments for every rank}\label{sec:nested}
+Algorithm~\ref{alg:main} uses $N=4n$ covariance moments per observation but keeps $D=n+2$ features. The same moments determine the projection onto all of $\cC_N$. Let $G_N=L_NL_N^\top$, let $B=(b_k(F_i))\in\R^{m\times N}$ hold the moments, and for a finite-dimensional subspace $V$ of $\HH$ let $R_V$ be the residual covariance of the projection onto $V$ and $C_V=K-R_V+\tau^2I$.
+
+\begin{proposition}[Nested ranks]\label{prop:nested}
+\begin{enumerate}
+\item[(a)] For $n\le N$ the first $n$ columns of $BL_N^{-\top}$ are the coordinates of the observations in an orthonormal basis of $\cC_n$, and $\cC_n\subset\cV_{n,N}\subset\cC_N$.
+\item[(b)] If $V\subset V'$, then $0\preceq R_{V'}\preceq R_V$. From $V$ to $V'$ every $e_i^2$, $\tr R$ and $y^\top C^{-1}y$ do not increase, and $\log\det C$ does not decrease.
+\item[(c)] $\tr R_{\cC_n}\to0$ as $n\to\infty$.
+\end{enumerate}
+\end{proposition}
+The proof is in \ref{app:proofs}. Level $n=N$ therefore needs no further covariance moment; it costs $O(mN^2+N^3)$ operations for the features and the factorisation. For windows at $H=0.75$ this reduces $\rho$ from <<rk.W75.rho256>> at $D=256$ to <<rk.W75.rho1016>> at rank $1016$. The enriched space $\cV_{n,N}$ remains preferable when $m\,n^2$ operations are affordable and $m\,N^2$ are not. Below, \emph{level} $n$ means the space $\cC_n$ with coordinates taken from the $N$ computed moments, and \emph{rank} $D=n+2$ the enriched space of Algorithm~\ref{alg:main}.
+
+\section{From a residual bound to a decision}\label{sec:bracket}
+This section turns the residual energies into an interval for the log evidence (Theorem~\ref{thm:bracket}), computes products by the residual covariance from the moments (Theorem~\ref{thm:residual}), extends the interval to predictive scores (Theorem~\ref{thm:pred}) and states when intervals settle a comparison (Section~\ref{sec:learn}).
+
+\subsection{Observation model}
+The observations are
+\begin{equation}\label{eq:model}
+y=\sigma g+X\theta+\tau\varepsilon,\qquad g=(I_H(F_i))_{i\le m},
+\end{equation}
+with $\varepsilon\sim N(0,I_m)$, $\tau>0$, known regressors $X\in\R^{m\times p}$ (a constant and a trend, say) and coefficients $\theta$ that are either Gaussian, $\theta\sim N(0,\Sigma_\theta)$, or flat. In the Gaussian case the evidence is $\ell(y)=\log N(y;0,\sigma^2K+X\Sigma_\theta X^\top+\tau^2I)$. A flat prior is a limit and is treated through the restricted likelihood $\ell_R(y)=\log N(A^\top y;0,A^\top(\sigma^2K+\tau^2I)A)$ with $A$ an orthonormal basis of the orthogonal complement of the range of $X$. For the displayed restricted-likelihood formula assume $\operatorname{rank}(X)=p<m$. For a positive definite $C$ it is computed without $A$:
+\ifCFtwo
+\begin{multline}\label{eq:reml}
+\ell_R(y;C)=-\tfrac12\big[\log\det C+\log\det(X^\top C^{-1}X)\\
+-\log\det(X^\top X)\big]-\tfrac12\,y^\top P_Cy-\tfrac{m-p}2\log2\pi,
+\end{multline}
+\else
+\begin{equation}\label{eq:reml}
+\ell_R(y;C)=-\tfrac12\big[\log\det C+\log\det(X^\top C^{-1}X)-\log\det(X^\top X)\big]-\tfrac12\,y^\top P_Cy-\tfrac{m-p}2\log2\pi,
+\end{equation}
+\fi
+$P_C=C^{-1}-C^{-1}X(X^\top C^{-1}X)^{-1}X^\top C^{-1}$. We write the results for $\sigma=1$; Section~\ref{sec:learn} restores $\sigma$.
+
+\subsection{An interval for the log evidence}\label{sec:interval}
+The log evidence has two parts, a log-determinant and a quadratic form in the data. The decomposition $K=\Gamma\Gamma^\top+R$ bounds each part from both sides. The determinant needs only the diagonal of $R$, which CovFourier returns exactly. The quadratic form needs the residual variance in one direction, the direction $v$ of the data.
+
+\begin{theorem}[Evidence interval]\label{thm:bracket}
+Let $K=\Gamma\Gamma^\top+R$ as in Corollary~\ref{cor:order}, $\tau>0$, $\Sigma_\theta\succeq0$, $Q=\Gamma\Gamma^\top+X\Sigma_\theta X^\top$, $C=Q+\tau^2I$, $v=C^{-1}y$, $a=y^\top v$ and $b\ge v^\top Rv$. Put
+\begin{align*}
+L(y)&:=\log N(y;0,C)-\frac12\sum_{i\le m}\log\Big(1+\frac{e_i^2}{\tau^2}\Big),\\
+U(y)&:=-\frac12\log\det C-\frac12\,q(y)-\frac m2\log2\pi,
+\end{align*}
+where $q(y)=\max\{y^\top(C+\tr R\, I)^{-1}y,\ a^2/(a+b)\}$ and $q(0)=0$. Then $L(y)\le\ell(y)\le U(y)$. For the restricted likelihood with $\operatorname{rank}(X)=p<m$, the same statement holds with $\Sigma_\theta=0$, the interval terms in the form \eqref{eq:reml}, $v=P_Cy$, $a=y^\top P_Cy$, and $y^\top(C+\tr R\,I)^{-1}y$ replaced by $y^\top P_{C+\tr R\,I}\,y$.
+\end{theorem}
+\begin{proof}
+Write $K_\tau=K+X\Sigma_\theta X^\top+\tau^2I=C+R$, so that $\ell=-\frac12\log\det K_\tau-\frac12y^\top K_\tau^{-1}y-\frac m2\log2\pi$.
+
+\emph{Determinant.} Since $R\succeq0$, $\log\det K_\tau\ge\log\det C$. In the other direction, $\log\det K_\tau-\log\det C=\log\det(I+R^{1/2}C^{-1}R^{1/2})\le\log\det(I+R/\tau^2)$ because $C\succeq\tau^2I$, and Hadamard's inequality for the positive definite matrix $I+R/\tau^2$ \cite{HornJohnson2013} gives $\log\det(I+R/\tau^2)\le\sum_i\log(1+e_i^2/\tau^2)$.
+
+\emph{Quadratic form.} $K_\tau\succeq C$ gives $y^\top K_\tau^{-1}y\le y^\top C^{-1}y=a$. For every $x$, $y^\top K_\tau^{-1}y\ge2x^\top y-x^\top K_\tau x$. At $x=sv$ the right side is $2sa-s^2(a+v^\top Rv)\ge2sa-s^2(a+b)$, and the choice $s=a/(a+b)$ gives $y^\top K_\tau^{-1}y\ge a^2/(a+b)$. Also $K_\tau\preceq C+\lambda_{\max}(R)I\preceq C+\tr R\,I$, hence $y^\top K_\tau^{-1}y\ge y^\top(C+\tr R\,I)^{-1}y$.
+
+The two upper bounds give $\ell\ge L$ and the two lower bounds give $\ell\le U$.
+
+\emph{Restricted likelihood.} With $A$ as above, $\ell_R$ is the evidence of $A^\top y$ under $A^\top K_\tau A=A^\top CA+A^\top RA$, where $A^\top RA\succeq0$ and $A^\top CA\succeq\tau^2I$. The same arguments apply to the compressed matrices, with $\log\det(I+A^\top RA/\tau^2)\le\log\det(I+R/\tau^2)$ by Cauchy interlacing, and with multiples of $\tilde x=(A^\top CA)^{-1}A^\top y$ (so $A\tilde x=P_Cy$) in the quadratic form; $(A^\top CA)^{-1}$ and $\log\det A^\top CA$ are expressed through $P_C$ and \eqref{eq:reml} by the standard identities for restricted likelihoods.
+\end{proof}
+The lower bound is the collapsed variational bound of \cite{Titsias2009} with the trace term $\tr R/(2\tau^2)$ replaced by the smaller diagonal term; this refinement is the collapsed bound of \cite{Titsias2025}. The first entry of $q$ is the upper bound of \cite{Titsias2014,Burt2020}. What CovFourier adds is that $e_i^2$ and $\tr R$ are exact, and that a small $b$ in the second entry can be computed: the residual of a combination of observations is an explicit cosine series (Theorem~\ref{thm:residual}). Since $a^2/(a+b)\ge a-b$, the interval splits into a determinant part, at most $\frac12\sum_i\log(1+e_i^2/\tau^2)\le\rho/2$ and fixed before the data are seen, and a quadratic part, at most $b/2$, which depends on the data only through the direction $v$ (Corollary~\ref{cor:width}). For independent noise with variances $d_i$ the same proof applies with $\tau^2I$ replaced by $\operatorname{diag}(d_i)$ and $e_i^2/\tau^2$ by $e_i^2/d_i$ in the determinant part and in $\rho$.
+
+\subsection{The residual without the covariance}\label{sec:residual}
+Theorem~\ref{thm:bracket} asks for the residual variance along $v$. The next result gives this variance from both sides and the whole product $Rx$, using only the classical coefficients and the moments of the integrands.
+
+\begin{theorem}[Residual products from moments]\label{thm:residual}
+Assume $F_i\in L^2(0,T)$, and let the retained space $V\subset\cC_N$ have an orthonormal basis with cosine coefficients $\Phi\in\R^{N\times D}$, so that $\Gamma=B\Phi$. Let $A=(a_k(F_i))$ and $B=(b_k(F_i))$ be the $m\times N$ matrices of classical coefficients and moments. For $x\in\R^m$ put $c=A^\top x-\Phi\Gamma^\top x$ and
+\ifCFtwo
+\begin{gather*}
+h=\sqrt{c^\top G_Nc},\qquad \eta=\sqrt{\Lambda_N\,t},\\
+t=\Big\|\sum_ix_iF_i\Big\|_{L^2}^2-|A^\top x|^2\ \ (\ge0),\\
+p=Bc-\Gamma\Phi^\top G_Nc .
+\end{gather*}
+\else
+\[
+h=\sqrt{c^\top G_Nc},\qquad t=\Big\|\sum_ix_iF_i\Big\|_{L^2}^2-|A^\top x|^2\ (\ge0),\qquad \eta=\sqrt{\Lambda_N\,t},\qquad p=Bc-\Gamma\Phi^\top G_Nc .
+\]
+\fi
+\begin{enumerate}
+\item[(a)] $\max(h-\eta,0)^2\le x^\top Rx\le\cB(x):=(h+\eta)^2$.
+\item[(b)] $|(Rx-p)_i|\le e_i\,\eta$ for every $i$.
+\item[(c)] In the setting of Theorem~\ref{thm:bracket} let $K_\tau=C+R$ and $r=y-Cx-p$. Then, for every $x$,
+\ifCFtwo
+\begin{gather*}
+2x^\top y-x^\top Cx-\cB(x)\le y^\top K_\tau^{-1}y,\\
+\begin{aligned}
+y^\top K_\tau^{-1}y\le{}&2x^\top y-x^\top Cx-\max(h-\eta,0)^2\\
+&+\big(\sqrt{r^\top C^{-1}r}+\eta\sqrt\rho\,\big)^2 .
+\end{aligned}
+\end{gather*}
+\else
+\[
+2x^\top y-x^\top Cx-\cB(x)\ \le\ y^\top K_\tau^{-1}y\ \le\ 2x^\top y-x^\top Cx-\max(h-\eta,0)^2+\big(\sqrt{r^\top C^{-1}r}+\eta\sqrt\rho\,\big)^2 .
+\]
+\fi
+\end{enumerate}
+\end{theorem}
+The proof is in \ref{app:proofs}. One evaluation costs $O(mN)$ for the products with $A$ and $B$, $O(N\log N)$ for $G_Nc$ and, for point values and windows, $O(m\log m)$ for the $L^2$ norm of the piecewise constant or piecewise linear combination $\sum_ix_iF_i$. For integrands given by a cosine series of length $N$ plus a quadratic, the residual of a combination has the same form and $x^\top Rx$ is evaluated without a tail term, from $G_N$, the closed-form moments $(\ip{h_k}{t^j})_{k<N}$ and the elementary products $\ip{t^i}{t^j}$. The cruder bound $x^\top Rx\le(|x|^\top e)^2$, from $|R_{il}|\le e_ie_l$, needs no cosine data but can exceed $x^\top Rx$ by a factor of order $m$.
+
+Part (a) at $x=v$ supplies $b=\cB(v)$ in Theorem~\ref{thm:bracket}. Part (c) at $x=v$ also raises the lower end, because it replaces $a$ by a smaller upper bound of the quadratic form. The enriched basis of Algorithm~\ref{alg:main} is used below with Theorem~\ref{thm:bracket} and $b=\cB(v)$, and the levels of Proposition~\ref{prop:nested} with part (c) for both ends. Part (c) holds for every trial vector $x$, however it was obtained. Conjugate-gradient steps on $K_\tau x=y$ with preconditioner $C$ and products $K_\tau x\approx Cx+p$ therefore tighten both ends. These are the bounds of \cite{Artemev2021} with the $O(m^2)$ product by $K$ replaced by an $O(mN)$ product with a computed error bound.
+
+\begin{corollary}[Width and posterior guarantees]\label{cor:width}
+In the setting of Theorem~\ref{thm:bracket}, with $\rho=\tr R/\tau^2$:
+\begin{enumerate}
+\item[(a)] $U-L\le\frac12\sum_i\log(1+e_i^2/\tau^2)+\frac12b\le\frac12(\rho+b)$, and $v^\top Rv\le(|v|^\top e)^2\le\rho\,a$;
+\item[(b)] if $y$ follows the model, $\E\,[\ell(y)-L(y)]\le\rho$;
+\item[(c)] let $q(Z)=N(S\Gamma^\top y/\tau^2,S)$, $S=(I+\Gamma^\top\Gamma/\tau^2)^{-1}$, be the collapsed variational posterior of the retained coordinates $Z=(Z_0,\dots,Z_{D-1})$ ($X=0$) and $L_{\rm T}=\log N(y;0,C)-\tr R/(2\tau^2)\le L$ the trace form of the lower bound. Then $\mathrm{KL}(q\,\|\,p(Z\mid y))\le\ell-L_{\rm T}\le U-L_{\rm T}$, and for every $g\in\R^D$
+\[
+\big|\E_q[g^\top Z]-\E[g^\top Z\mid y]\big|\le\bar s_g\sqrt{2(U-L_{\rm T})},
+\]
+with $\bar s_g^2=g^\top\big(I+\Gamma^\top\Gamma/(\tau^2+\tr R)\big)^{-1}g$.
+\end{enumerate}
+\end{corollary}
+The proof is in \ref{app:proofs}. Part (b) bounds the expected gap of the lower bound by $\rho$, a quantity known before the data are seen, and \eqref{eq:Dcount} gives the $D$ that makes it small. Part (a) adds the directional term, which depends on the data, and Figure~\ref{fig:bracket}d shows that the realised width tracks $\rho$. Part (c) turns the interval into a computed bound on posterior means. The working model that adds $e_i^2$ to the noise variance (the analogue of FITC \cite{SnelsonGhahramani2006}) satisfies $\mathrm{KL}\le\rho^2(1+\rho)/4$ between the exact and the working joint laws of $(Z,y)$ (Supplementary Material, Section~<<S:sec:s4>>). Its evidence is not a bound, but it was within a median <<e1.wmed>>$\,\rho$ of $\ell$ in the experiments of Section~\ref{sec:exp}.
+
+\paragraph{Rounding} The theorems hold in exact arithmetic. The code widens every quantity formed by subtraction by an allowance of $32$ unit roundoffs times the magnitudes that enter it: $e_i^2$ by $32\epsilon K_{ii}$, $t$ by $32\epsilon$ times the product of the norms of $\sum_ix_iF_i$ and $\sum_i|x_i|F_i$, and the quadratic form and determinant by the corresponding sums. The constant comes from a first-order rounding model that was checked against $50$-digit arithmetic (Supplementary Section~<<S:sec:rounding>>); it is not interval arithmetic. Noise variances below $m\epsilon\max_iK_{ii}$, for which $C$ is numerically singular, are rejected.
+
+\subsection{The score of a held-out block}\label{sec:pred}
+Let $y$ be the training observations and $z$ the next $h$ observations of the same path. Subtracting evidence intervals bounds $\log p(z\mid y)=\log p(y,z)-\log p(y)$, but this charges the determinant part of all $m$ observations twice. Conditioning first leaves only $h$ directions.
+
+\begin{theorem}[Predictive interval]\label{thm:pred}
+Let $K_\tau=C+R$ be the covariance of $(y,z)$, partitioned accordingly, let $S_K$ and $S_C$ be the conditional covariances of $z$ given $y$ under $K_\tau$ and $C$, and let $W=[-C_{zy}C_{yy}^{-1},\ I_h]$. Then $S_C\preceq S_K\preceq S_C+WRW^\top$. With $S_C=L_SL_S^\top$ and $u_1,\dots,u_h$ the columns of $W^\top L_S^{-\top}$,
+\begin{equation}\label{eq:preddet}
+0\le\log\det S_K-\log\det S_C\le\sum_{j\le h}\log\big(1+u_j^\top Ru_j\big).
+\end{equation}
+If $q^-\le q\le q^+$ are bounds of the quadratic forms $q_{yz}$ of $(y,z)$ and $q_y$ of $y$ from Theorem~\ref{thm:residual}, then
+\ifCFtwo
+\begin{align*}
+\log p(z\mid y)&\ge\lambda-\tfrac12\textstyle\sum_j\log(1+\cB(u_j))-\tfrac12(q_{yz}^+-q_y^-),\\
+\log p(z\mid y)&\le\lambda-\tfrac12(q_{yz}^--q_y^+),
+\end{align*}
+where $\lambda=-\tfrac12\log\det S_C-\tfrac h2\log2\pi$.
+\else
+\[
+\lambda-\tfrac12\sum_{j\le h}\log(1+\cB(u_j))-\tfrac12(q_{yz}^+-q_y^-)\ \le\ \log p(z\mid y)\ \le\ \lambda-\tfrac12(q_{yz}^--q_y^+),
+\]
+where $\lambda=-\tfrac12\log\det S_C-\tfrac h2\log2\pi$.
+\fi
+\end{theorem}
+The proof is in \ref{app:proofs}. The score intervals of two candidate models subtract to an interval for their score difference, and a difference interval that excludes zero decides the ranking. If parameters are estimated from training data, the same values must be used in both quadratic forms; reprofiling on the combined observations changes the target.
+
+\subsection{When the interval settles a comparison}\label{sec:learn}
+Write $K$, $\Gamma$ and $R$ in units of $\sigma^2$ and put $\kappa=\tau^2/\sigma^2$. The covariance on the observation or contrast space factors as $\sigma^2C_0(H,\kappa)$ in three cases: without regressors, for the restricted likelihood, and with $\Sigma_\theta$ proportional to $\sigma^2$. In these cases every term of $L$ and $U$ scales with $\sigma^{-2}$ in the quadratic part, and $\sigma^2$ profiles out in closed form. A fixed $\Sigma_\theta$ breaks this factorisation, and the interval then applies at fixed hyperparameters. With $Q_1=\Gamma\Gamma^\top$ and no regressors,
+\ifCFtwo
+\begin{multline*}
+L^\ast(H,\kappa)=-\tfrac12\big[\log\det(Q_1+\kappa I)+m\log(\hat q_L/m)+m\big]\\
+-\tfrac m2\log2\pi-\tfrac12\textstyle\sum_i\log(1+e_i^2/\kappa),
+\end{multline*}
+\else
+\[
+L^\ast(H,\kappa)=-\tfrac12\big[\log\det(Q_1+\kappa I)+m\log(\hat q_L/m)+m\big]-\tfrac m2\log2\pi-\tfrac12\sum_i\log(1+e_i^2/\kappa),
+\]
+\fi
+$\hat q_L=y^\top(Q_1+\kappa I)^{-1}y$, and $U^\ast$ is the same expression with $\hat q_L$ replaced by the quadratic term $q$ of Theorem~\ref{thm:bracket} at $\tau^2=\kappa$ and without the last sum; the restricted likelihood has $m-p$ in place of $m$. One thin singular value decomposition of $\Gamma$ per Hurst index serves all $\kappa$.
+\begin{corollary}[Enclosure of the exact estimate]\label{cor:enclosure}
+Let $\mathcal G$ be a finite set of hyperparameters and $\hat\psi$ a maximiser over $\mathcal G$ of the exact profiled evidence. Then $\hat\psi\in\mathcal E=\{\psi\in\mathcal G:\ U^\ast(\psi)\ge\max_{\psi'\in\mathcal G}L^\ast(\psi')\}$.
+\end{corollary}
+Indeed $U^\ast(\hat\psi)\ge\ell^\ast(\hat\psi)\ge\ell^\ast(\psi')\ge L^\ast(\psi')$ for every $\psi'$. The set $\mathcal E$ is computed without the exact evidence. It concerns the maximiser of the profiled evidence over $\mathcal G$, not statistical uncertainty about the true $H$. When $D<m$, the term $-\frac12\log\det(Q_1+\kappa I)$ of $U^\ast$ grows without bound as $\kappa\to0$ unless the quadratic term grows like $1/\kappa$. The enclosure is then informative where $\rho=\tr R/\kappa$ is moderate, a range fixed by the design before the data are seen. It also exposes a known bias of variational learning \cite{Bauer2016}: the lower bound penalises residual energy, which at fixed $D$ is larger for rougher priors, so maximising $L^\ast$ favours larger $H$ at small rank, and $\mathcal E$ shows by how much.
+
+\paragraph{Progressive narrowing} By Proposition~\ref{prop:nested}, one moment matrix per Hurst index gives all levels $n\le N$. Algorithm~\ref{alg:separate} starts at a small level, keeps the intersection of the intervals obtained so far, and recomputes at the next level only the candidates that are still open.
+
+\begin{widealgorithm}
+\caption{Separating candidates by progressive narrowing}\label{alg:separate}
+\begin{algorithmic}[1]
+\Require finite candidate set $\mathcal G$; levels $n_1<\dots<n_J$; moments of order below $N\ge n_J$ for every candidate
+\State $\mathcal S\gets\mathcal G$; $I_\psi\gets(-\infty,\infty)$ for $\psi\in\mathcal G$
+\For{$j=1,\dots,J$}
+\For{each $\psi\in\mathcal S$}
+\State $I_\psi\gets I_\psi\cap[L_{n_j}(\psi),U_{n_j}(\psi)]$ \Comment{Theorem~\ref{thm:bracket}, or Theorem~\ref{thm:pred} for a held-out block}
+\EndFor
+\State $\mathcal S\gets\{\psi\in\mathcal S:\ \sup I_\psi\ge\max_{\psi'\in\mathcal S}\inf I_{\psi'}\}$
+\State \textbf{if} $|\mathcal S|=1$ \textbf{then return} $\mathcal S$
+\EndFor
+\State \Return $\mathcal S$ with the intervals $I_\psi$ \Comment{unresolved at level $n_J$; more moments are needed}
+\end{algorithmic}
+\end{widealgorithm}
+
+\begin{proposition}[Correct and finite]\label{prop:separate}
+Let $\ell(\psi)$ be the exact score of candidate $\psi$.
+\begin{enumerate}
+\item[(a)] At every level, $\mathcal S$ contains every maximiser of $\ell$ over $\mathcal G$. For two candidates, a returned decision has the sign of the exact difference.
+\item[(b)] A candidate $\psi$ is discarded at the latest when the widths of its interval and of the maximiser's interval sum to less than $\max_{\mathcal G}\ell-\ell(\psi)$. If $b$ is the smaller of $\cB(v)$ and $(|v|^\top e)^2$, the width at level $n$ is at most $\frac12\rho_n(1+|y|^2/\tau^2)$, which tends to zero. With increasing levels, and moments extended as needed, the procedure therefore ends at the unique maximiser whenever there is one.
+\item[(c)] If the levels double, the $O(mn^2)$ parts of all levels together cost at most $4/3$ of that of the last level.
+\end{enumerate}
+\end{proposition}
+The proof is in \ref{app:proofs}. An unresolved set is a valid outcome, and part (b) states what resolves it: a rank at which $\rho$ is small against the differences in question. The finite set $\mathcal G$ includes the nuisance parameters. When a grid cuts off the nuisance profile it can exclude a value of $H$ that a wider grid retains, so the fitted nuisance parameters must be checked against the ends of their ranges.
+
+\subsection{Cost and relation to other evidence bounds}\label{sec:cost}
+Learning $H$ repeats the preparation, the moments and the projection for every candidate, because the basis depends on $H$. The classical coefficients do not, and are computed once; further levels, noise ratios and data vectors reuse the moments. Table~\ref{tab:compare} compares the ingredients with those of other evidence bounds, where $M$ counts inducing variables and $D$ features. Inducing points need the cross-covariances $K_{fu}$ and the diagonal of $K$, conjugate-gradient bounds need products by $K$, and CovFourier needs neither: it uses the moments $b(F_i)$ and the norms $\nn{F_i}^2$. Its cost row includes basis preparation, moment evaluation and projection; the directional residual adds the operations of Theorem~\ref{thm:residual}. Section~\ref{sec:xcmp} measures these costs.
+
+\begin{widetable}[tbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Ingredients of Gaussian-process evidence bounds.}\label{tab:compare}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.8cm}@{}}
+\toprule
+ & Inducing points \cite{Titsias2009,Titsias2014} & CG bounds \cite{Artemev2021} & Spectral features \cite{RahimiRecht2007,Hensman2018,SolinSarkka2020} & CovFourier (this paper)\\
+\midrule
+Kernels covered & any, with $K_{fu}$, $K_{uu}$ & any, with products by $K$ & stationary & fBm functionals, $1/2\le H<1$\\
+Feature covariance & $K_{uu}$ depends on the kernel and the inducing design & preconditioner, e.g.\ from inducing points & structured & $I_D$ by construction, from a scaled cosine core with condition number $\le2$\\
+Prior variances $K_{ii}$ & needed (double integrals for fBm functionals) & contained in $K$ & constant for point values & $\|F_i\|_H^2$, closed form for points and windows. The omitted variance is $R_{ii}=K_{ii}-\|\gamma_i\|_2^2$\\
+Upper bound & trace-based & exact products by $K$ & trace-based & residual along the data, from moments\\
+Raising the rank & new covariances & new preconditioner & new features & no new moments up to $N$\\
+Rates & stationary kernels \cite{Burt2019,Burt2020} & CG convergence; width set by the preconditioner & kernel dependent & orders by class, \eqref{eq:Dcount}\\
+Main costs & $O(mM^2+M^3)$ & $O(m^2)$ per iteration; $O(m^2)$ memory if $K$ is stored, otherwise its rows are recomputed in every iteration & $O(mD^2)$ & setup $O(n^3)$, moments $O(mN)$, projections $O(mD^2)$\\
+\bottomrule
+\end{tabular}
+\end{widetable}
+
+\section{Experiments}\label{sec:exp}
+We first test whether the interval contains the exact log evidence and how wide it is, and how many features a given width needs. We then compare it with other ways of bounding or approximating the evidence, at equal rank and at measured cost. The remaining studies use the intervals to learn $H$, to process a million observations, to rank held-out camera predictions, and to compare memory models on observed records. The final stress tests identify designs that leave a comparison open.
+
+\subsection{Setting and comparators}\label{sec:xset}
+Three observation classes are used, each with $m=2000$ and its own random design, fixed across replicates. Point values $B_H(t_i)$ have $t_i$ uniform on $[0.01,1]$. Window averages have centres uniform on $[0.03,0.97]$ and widths uniform on $[0.005,0.06]$. Heat-conduction kernels are the temperatures of a homogeneous half-space at two loggings (1985 and 2015) and 1000 depths in $10$--$500$~m, driven by a surface history $B_H$ on 1500--2030 rescaled to $[0,1]$, with diffusivity $31.5576~\mathrm{m^2\,yr^{-1}}$ \cite{CarslawJaeger1959}. 
+
+The Hurst indices are $0.55$, $0.75$ and $0.95$; the noise is $\tau=f\,\mathrm{sd}$ with $f\in\{0.1,0.03,0.01\}$ and $\mathrm{sd}^2$ the mean prior variance; and $D=n+2$ with $n\in\{8,16,\dots,1024\}$. The regressors are absent, a constant and a trend with a Gaussian prior ($\Sigma_\theta=I$), or the same with a flat prior (restricted likelihood). Each setting has 100 data sets drawn from the exact model; the same data sets serve the eight feature counts and the three regressor settings of a class, Hurst index and noise level, $2\,700$ response vectors in all. 
+
+A violation is an evaluation with $L>\ell$ or $\ell>U$, counted without a tolerance; the dense reference itself is accurate to about $2\times10^{-7}$~nats at condition numbers up to $2\times10^7$ (Cholesky against eigendecomposition). Experimental protocols, seeds and benchmark designs are documented in Supplementary Section~<<S:sec:s5>>, which also identifies the analyses added after the protocol was fixed.
+
+\paragraph{Comparators} In the equal-rank benchmarks, all methods use the same data and true hyperparameters. CovFourier and inducing points use the same rank $D=M$. \emph{Uniform inducing points} (IP) $u_j=B_H(j/M)$ give the collapsed lower bound in the diagonal form of Theorem~\ref{thm:bracket} and the trace upper bound \cite{Titsias2014,Burt2020}; they need the cross-covariances $K_{fu}$ and $\mathrm{diag}\,K$, which have closed forms for points and windows. \emph{Optimised inducing points} move the pseudo-inputs by L-BFGS-B on the collapsed bound of one data set, at ranks up to 32 (16 for heat kernels), because every step evaluates the bound. \emph{CG bounds} \cite{Artemev2021} run preconditioned conjugate gradients on $K_\tau x=y$, $K_\tau=K+\tau^2I$, with the Nystr\"om preconditioner $C$ of the uniform inducing points. They use the inequalities of Theorem~\ref{thm:residual}(c) with the exact product $Kx$ and $\eta=0$; the determinant parts are those of Theorem~\ref{thm:bracket} for the preconditioner, and the best bounds over the iterations are kept. These bounds need the full matrix $K$, or its rows recomputed at every iteration. The same iteration with CovFourier features as the preconditioner shows what kernel products add to CovFourier. \emph{FITC} \cite{SnelsonGhahramani2006} replaces $R$ by its diagonal and returns an approximation without a bound. The dense Cholesky evaluation is the exact reference. Times are single-thread wall-clock seconds for one data vector at one candidate, the fastest of repeated runs interleaved over the methods. A fixed reference computation brackets each timed block, and blocks in which it slows by more than $25\%$ are repeated. To keep the cost comparison fair, all methods share one Cholesky routine for the matrices $C$, dense covariance assembly computes only the upper triangle of the symmetric matrix $K=K^\top$, CG accumulates $K_\tau x$ along the search direction so each iteration performs a single product with $K$, and CovFourier uses the asymptotic--spectral BLAS-3 moments of Section~\ref{sec:coords}. Times include every data-independent setup: the basis and moments (including cold Chebyshev table construction) for CovFourier, the inducing-point covariances, and the symmetrised formation of $K$ for the CG bounds and the dense reference.
+
+\subsection{Validity and width of the interval}\label{sec:xbr}
+Over the $648$ settings, <<e1.n>> evaluations, the interval always contained $\ell$: the smallest distance of either end from $\ell$ was <<e1.mingap>>~nats. Figure~\ref{fig:bracket}(a--c) plots the median gaps for 100 responses at $m=2000$ and $\tau=0.03\,\mathrm{sd}$ without regressors. For windows at $H=0.75$ and $D=258$ the trace bound with the same features lies <<e1.trace258>>~nats above $\ell$ and the directional bound <<e1.dir258>>~nats.
+
+The two sides have comparable median gaps in the $<<e1.nrho10>>$ settings with $\rho\le10$: the per-setting medians of $(U-\ell)/(\ell-L)$ have median <<e1.ratmed>> and maximum <<e1.ratmax>>, whereas the trace bound of \cite{Titsias2014} stays at a median distance of <<e1.trmed>>~nats (up to <<e1.trmax>>). The width follows $\rho$ (median ratio <<e1.wrho>> over the $648$ settings), so the $D$ at which $\rho\le1$ can be chosen before the data are seen. There the median distance $\ell-L$ was at most <<e1.g1med>>~nats (95\% quantile <<e1.g1q95>>) in all $<<e1.nset1>>$ of the $81$ settings in which $D\le1026$ suffices. The other $<<e1.nset0>>$ are point values at $H\in\{0.55,0.75\}$, the least regular class, which need more features (Corollary~\ref{cor:orders}). Regressors with either prior change none of these statements. Figure~\ref{fig:bracket}(d) plots median width against $\rho$ for all $648$ settings; the diagonal marks equality.
+
+\begin{widefigure}[tbp]\centering
+\includegraphics[width=\textwidth]{Figure_4.pdf}
+\caption{Median distances of the interval ends from the exact log evidence for (a--c) three observation classes, and (d) median width against $\rho$. The directional and trace upper bounds use the same features.}\label{fig:bracket}
+\end{widefigure}
+
+\subsection{Feature counts}\label{sec:xfc}
+The count predictor uses $\rho_{\rm pred}(n)=\sum_i\cT_n(F_i)/(\sqrt2\tau^2)$ and the geometric middle of the fixed-rank two-sided inequality. It requires classical coefficients but no covariance projection. In the $28$ of $63$ settings where both counts lie on the tested grid ($D\le1026$), the measured count is $0.99$--$1.20$ times the predicted count (Figure~\ref{fig:rates}d). The other settings need more than $1026$ features, $25$ of them for point values (Supplementary Table~<<S:tab:e3>>).
+
+The observed excess is consistent with the ratio $\sum_ie_i^2/\sum_i\cT_n(F_i)$ rising from $0.34$--$0.83$ at $n=8$ to $0.95$--$0.99$ at $n=90$. Under a power-law approximation with exponent $\alpha$, a ratio near one gives a count factor of $2^{1/(2\alpha)}$ relative to the geometric-middle predictor. This factor is $1.20$ for points at $H=0.95$ ($\alpha=1.9$) and $1.09$--$1.12$ for windows. The measured factors are $1.19$--$1.20$ and $1.08$--$1.12$, respectively. Equation~\eqref{eq:Dcount} supplies a sufficient count under its stated upper envelope.
+
+\subsection{Comparison with other evidence bounds}\label{sec:xcmp}
+Table~\ref{tab:cmp} compares the methods on the window averages of Section~\ref{sec:xset} ($m=2000$, $H=0.75$, $\tau=0.03\,\mathrm{sd}$, 100 data sets) at two ranks. The enriched basis of rank $256$ needs $N=4\times254=1016$ moments, and level $1016$ uses all of them; for heat kernels the enriched basis is used at both ranks. Level $254$, with Theorem~\ref{thm:residual}(c) for both ends, already narrows the interval of rank $256$ from <<rk.W75.cf256>> to <<rk.W75.cf254>>~nats. Among the methods without products by $K$, CovFourier gives the narrower interval at both ranks: <<rk.W75.cf256>> and <<rk.W75.cf1016>>~nats wide, against <<rk.W75.ip256>> and <<rk.W75.ip1016>> for uniform inducing points. FITC, built from inducing points at rank $256$, lands <<e13.fitc256>>~nats from $\ell$, closer than either end of the CovFourier interval of that rank, but it returns no interval and no measure of its error.
+
+The CG bounds use products by $K$. After few iterations the determinant of the preconditioner sets their width, <<rk.W75.cg256>>~nats at rank $256$ and <<rk.W75.cg1016>> at rank $1016$, wider than CovFourier without those products by factors of <<rk.W75.f256>> and <<rk.W75.f1016>>. The features, not the solver, set the attainable width: with CovFourier features of rank $256$ as the preconditioner, the CG bounds are <<e13.cgcf256>>~nats wide.
+
+Table~\ref{tab:classes} repeats the comparison for three classes and three Hurst indices; Supplementary Table~<<S:tab:e13>> adds ranks $16$ and $64$. CovFourier is narrower than inducing points in all eighteen cases, and narrower than the CG bounds in all twelve cases with window averages or heat kernels. For point values, the least regular class, the CG bounds are narrower in all six cases, by factors of <<rk.p.min>>--<<rk.p.max>>, and at $H=0.55$ no method resolves $100$~nats without $K$. At rank $1016$ a pairwise ranking of memory models from windows or kernels is thus limited by differences below <<rk.ws.maxw>>~nats, whichever $H$ is tested.
+
+Times decide between methods of similar width (Supplementary Table~<<S:tab:split>> separates setup and evaluation). At $m=2000$, forming the symmetric covariance takes <<tm.dK>>~s and its factorisation <<tm.dF>>~s. CovFourier takes <<tm.cf256s>>~s of setup and <<tm.cf256e>>~s per evaluation at rank $256$, and <<tm.all1016s>> and <<tm.all1016e>>~s at rank $1016$; the setup is reused across data vectors and noise levels at the same $H$. Level $256$ computed from $256$ moments alone takes <<tm.all256>>~s in all and is as narrow as rank $256$ (<<tm.w256>>~nats on the first data set). At this size rank $1016$ costs as much as one dense evaluation, and inducing points are the cheapest features (<<tm.ip256s>> and <<tm.ip256e>>~s at rank $256$). The saving comes with $m$. Figure~\ref{fig:bench}(b,c) follows cost and width to $m=32\,000$ (Supplementary Table~<<S:tab:e13b>>). At $m=8000$ CovFourier at rank $1024$ takes <<sc.all8>>~s and the dense evaluation <<sc.dense8>>~s. At $m=32\,000$ CovFourier at rank $1024$ takes <<sc.all32>>~s for an interval of <<sc.wall32>>~nats, and inducing points of rank $1024$ take <<sc.ip32>>~s for <<sc.wip32>>~nats. Two CG iterations at rank $258$ with recomputed rows of $K$ take <<sc.cg32>>~s and leave <<sc.wcg32>>~nats; storing $K$ would need $8.2$~GB. For this preconditioner the determinant term alone is $48.67$~nats, so further iterations cannot narrow the interval noticeably (Supplementary Section~<<S:sec:s5>>).
+
+The equal-rank benchmark of Supplementary Table~<<S:tab:regime>> extends the comparison with inducing points to seven ranks between $8$ and $512$. CovFourier has the smaller lower-bound gap $\ell-L$ in $62$ of the $63$ settings against uniform inducing points and in $20$ of the $24$ settings where optimised pseudo-inputs were run. Optimised pseudo-inputs beat CovFourier by $1$--$5\%$ in four settings at the smallest ranks. The leading eigenpairs of $K$, which need its eigendecomposition, are better at equal rank by factors of at most $1.52$ for points and $3.67$ for windows, and by many orders of magnitude for heat kernels, whose covariance has rapidly decaying eigenvalues that a basis fixed before the observations does not follow. The features also give marginal predictions for held-out observations: at matched rank, the median difference from the exact negative log predictive density was closer to zero for CovFourier than for uniform inducing points in $57$ of $63$ settings (Supplementary Table~<<S:tab:nlpd>>).
+
+\begin{widetable}[tbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Log-evidence bounds for $2000$ window averages with $H=0.75$: medians over 100 data sets in nats; bold marks the narrowest interval at each rank; times are single-thread seconds for setup and one evaluation together (Section~\ref{sec:xset}).}\label{tab:cmp}
+\begin{tabular}{@{}lcrrrrrrrr@{}}
+\toprule
+& & \multicolumn{4}{c}{rank $256$} & \multicolumn{4}{c@{}}{rank $1016$}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Method & products by $K$ & $\ell-L$ & $U-\ell$ & $U-L$ & time (s) & $\ell-L$ & $U-\ell$ & $U-L$ & time (s)\\
+\midrule
+<<TABLE.cmp>>
+\bottomrule
+\end{tabular}
+\end{widetable}
+
+\begin{widetable}[tbp]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{Interval widths $U-L$ across observation classes: medians over 100 data sets of $m=2000$ observations in nats; bold marks the narrowest interval at each rank; the CG bounds multiply by $K$ and use the inducing-point preconditioner.}\label{tab:classes}
+\begin{tabular}{@{}lcrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{rank $256$} & \multicolumn{3}{c@{}}{rank $1016$}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Class & $H$ & CovFourier & inducing points & CG bounds & CovFourier & inducing points & CG bounds\\
+\midrule
+<<TABLE.classes>>
+\bottomrule
+\end{tabular}
+\end{widetable}
+
+\begin{widefigure}[tbp]\centering
+\includegraphics[width=\textwidth]{Figure_5.pdf}
+\caption{Cost and width of evidence intervals for window averages at $H=0.75$: (a) $m=2000$, labelled by rank; (b) time and (c) width as $m$ grows. IP, inducing points; open symbols, streamed runs.}\label{fig:bench}
+\end{widefigure}
+
+\subsection{Learning the Hurst index}\label{sec:xlh}
+We estimate $H$ from $2000$ window averages at $\tau=0.03\,\mathrm{sd}$, with 100 simulated data sets for each true $H\in\{0.6,0.75,0.9\}$. Candidates are $H\in\{0.50,0.51,\dots,0.99\}$ combined with noise ratios $\kappa$ on a grid restricted to $\rho\le10$, and $\sigma^2$ is profiled. Over <<lh.nev>> evaluations at rank $1016$ the intervals always contained the exact profiled evidence. The enclosure of Corollary~\ref{cor:enclosure} contained the exact maximiser in all $300$ data sets; it was a single Hurst index in <<lh.s60>>, <<lh.s75>> and <<lh.s90>> of $100$ data sets for true $H=0.6$, $0.75$ and $0.9$, and had at most <<lh.maxsize>> members. It excluded $H=\frac12$ in <<lh.h60>>, <<lh.h75>> and <<lh.h90>> data sets. At $D=256$ the median enclosure was $0.19$, $0.09$ and $0.02$ wide (Supplementary Table~<<S:tab:e5c>>).
+
+Small ranks bias the estimate towards smooth priors \cite{Bauer2016}. When $L^\ast$ is maximised at $D=256$, the median signed difference from the exact estimate is $0.018$, $0.003$ and $0.0004$ for the three true values, against $0.25$, $0.088$ and $0.0095$ for uniform inducing points of the same rank (Supplementary Table~<<S:tab:e5>>). At rank $1016$ the maximiser of $L^\ast$ equals the exact grid maximiser in <<lh.eq>> of the $300$ data sets.
+
+\subsection{Streaming one million window averages}\label{sec:xsc}
+Window averages of one path, simulated by the Davies--Harte method \cite{DaviesHarte1987} on $2^{21}$ grid points ($H=0.75$, $\tau=0.03\,\mathrm{sd}$, three paths), are processed in chunks of $4000$ at rank $1024$. Only $1024\times1024$ matrices and vectors of length $m$ are stored: the first pass accumulates $\Gamma^\top\Gamma$, and the second recomputes the moments to obtain $v$ and $\cB(v)$. For $m=10^6$ the interval is <<st.wmin>>--<<st.wmax>>~nats wide ($\rho=<<st.rho>>$), or <<st.perobs>>~nats per observation, while the trace bound leaves <<st.trace>>~nats. The two passes took <<st.min>>~min on one thread with <<st.gib>>~GiB of memory; the dense covariance would occupy $8$~TB. At $D=258$ the same paths gave widths of $123$--$136$~nats (Supplementary Table~<<S:tab:stream>>), so the additional rank reduces the width by a factor of about <<st.fac>>.
+
+\subsection{Held-out camera predictions}\label{sec:xcamera}
+A camera exposure averages a moving particle's position over time. Exposure duration and localisation noise both affect the statistics of recorded positions \cite{Berglund2010}. We use this observation model to ask whether a final sequence of exposures is more probable under Brownian motion ($H=1/2$) or persistent fractional Brownian motion ($H=0.75$). The trajectories are simulated, and the candidate values of $H$, signal amplitude and noise variance are fixed before scoring.
+
+\paragraph{Design} Each one-dimensional path starts at zero. We simulate $200$ independent paths at each of the two Hurst indices on the same seeded schedule of $240$ irregular, non-overlapping exposures over $[0,1]$. Exposure duration varies between 45\% and 85\% of the corresponding frame interval. Signal amplitude is one and independent measurement noise has standard deviation $0.07$. The first $200$ exposures form the training block, and the last $40$ are scored jointly conditional on it. A second, longer design has $4000$ training and $40$ held-out exposures. For the Brownian candidate the exact score is also available in linear time from the scalar innovations of a Gaussian state-space recursion; we report results with and without it.
+
+\paragraph{Findings} Table~\ref{tab:camera} counts the rankings decided among the $400$ tracks of the first design. With both scores bounded, subtracting evidence intervals decided <<cam.old.both.128>> rankings at rank $128$. Theorem~\ref{thm:pred} decided <<cam.both.128>> at the same rank, and progressive narrowing over the levels $32,\dots,504$ decided <<cam.both.504>>. The three open tracks have exact score differences below <<cam.open>>~nats, against a median of <<cam.med>>~nats over all tracks. With the exact Brownian score every track was decided. No decided sign disagreed with the dense reference. Level $504$ is larger than $m=240$, so this example measures decisions rather than savings. The dense reference itself favoured the candidate that generated the data in $374$ of $400$ paths.
+
+The longer design shows the limit. At level $1016$ with both scores bounded, <<cam.long.both>> of $400$ rankings was decided (median interval width <<cam.long.w>>~nats against a median difference of <<cam.long.med>>), because the Brownian candidate is rough and its residual energy decays slowly. With the exact Brownian score, <<cam.long.one>> were decided (Figure~\ref{fig:camera}c). For $H=1/2$ the state-space recursion should therefore be used.
+
+\begin{table}[tbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Predictive rankings decided among $400$ camera tracks with $240$ exposures, by rank or level; bold marks the highest count in each group. ``Difference'' subtracts evidence intervals; ``direct'' uses Theorem~\ref{thm:pred}; IP, inducing points.}\label{tab:camera}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Upper-bound calculation & $32$ & $64$ & $128$ & $252$ & $504$\\\midrule
+<<TABLE.camera>>
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{widefigure}[tbp]\centering
+\includegraphics[width=\textwidth]{Figure_6.pdf}
+\caption{Held-out camera rankings: (a) decided rankings by level, (b) score-difference intervals of all tracks with both scores bounded, and (c) decided rankings with $4000$ training exposures.}\label{fig:camera}
+\end{widefigure}
+
+\subsection{River storage and subsurface heat}\label{sec:xrd}
+\paragraph{River storage} Does the accumulated runoff favour a persistent model after seasonal variation has been removed? Storage is the quantity in which Hurst found long memory \cite{Hurst1951}. We use daily streamflow of ten CAMELS basins \cite{Newman2015,Addor2017} in 1981--2014: the lowest gauge identifier in each of the first twelve hydrological regions, with two regions dropped for more than 5\% missing days, a rule fixed before any fit. Storage anomalies are $\log(1+q)$ minus its day-of-year mean over the training years, standardised with the training mean and standard deviation, cut into blocks of 730 days, cumulated and averaged over 10-day windows. Each block is modelled as $m=73$ window averages of $\sigma B_H$ with its own level and scale and a shared noise ratio $\kappa$; the level enters through the restricted likelihood. $H$ and $\kappa$ are learned on the first 60\% of the blocks of each basin (100 blocks) and then frozen; on each of the other 70 blocks the scale is profiled, and the block scores are summed. The sum ranks models under this block model; it is not the likelihood of one continuous path, which would need a model for the dependence between blocks.
+
+At level $2048$ the training intervals keep only $H\in\{0.95,0.96\}$ among the $18$ candidates, and $L^\ast(0.95)-U^\ast(\frac12)=<<riv.margin1>>$~nats (Table~\ref{tab:real}, Figure~\ref{fig:real}a). The exact profiled likelihood gives $\hat H=0.95$ and <<riv.exact>>~nats; on the held-out blocks the difference is <<riv.held>>~nats. The noise ratio is estimated at the lower end of its range, $\hat\kappa=10^{-9}$. This end is harmless: the model without noise gives the same $\hat H$ and a training difference of <<riv.zero>>~nats. Analysed alone, each basin excludes $H=\frac12$ by at least <<riv.bmin>>~nats, with enclosures of one or two grid values between $0.85$ and $0.98$ (Figure~\ref{fig:real}b; all $17$ blocks of a basin). Six variations of the preprocessing, noise ratio and block length keep $\hat H$ between $0.90$ and $0.95$ and the held-out difference above $1000$~nats (Supplementary Table~<<S:tab:variants>>). Storage anomalies are thus strongly persistent at scales from ten days to four years; the value of $\hat H$ also absorbs their smoothness at the 10-day scale, which a model with an added short-memory component would separate.
+
+\paragraph{Subsurface heat} Do borehole profiles distinguish persistent surface forcing from Brownian forcing after heat has diffused into the ground? Present-day temperatures at depth record the surface history through heat conduction \cite{HuangPollackShen2000}. We use $690$ profiles of the NOAA borehole database \cite{HuangPollack1998} with $37\,814$ readings; selection, split into $345$ training and $345$ held-out sites, and model were fixed before any fit (Supplementary Section~<<S:sec:s5>>). Each profile is $T_0+\vartheta z+\sigma_TI_H(f_z)+\sigma_gW(z)$ plus white noise, with the heat-conduction integrands $f_z$ of Section~\ref{sec:xset}, flat priors on $(T_0,\vartheta)$ and a Brownian motion $W$ in depth for the layering of thermal conductivity. The depth covariance is added to $C$, so Theorem~\ref{thm:bracket} applies unchanged on the contrast space. The candidates are $H\in\{0.50,0.55,0.65,0.75,0.85,0.95\}$.
+
+If every site has its own surface history, $H=\frac12$ is best on both halves. With $\sigma_T$ and $\sigma_g$ optimised continuously and the noise of each site profiled above $0.003$~K, it leads $H=0.55$ by <<ps.tr>>~nats on the training sites and by <<ps.he>>~nats on the held-out sites, and the larger indices by more (Figure~\ref{fig:real}c). Lowering the noise limit to $10^{-4}$~K gives <<ps.tr4>> and <<ps.he4>>~nats.
+
+\paragraph{One surface history for all sites} A shared history couples all $690$ profiles; the dense covariance would occupy $11.4$~GB. CovFourier evaluates the site contrasts in blocks and factors one matrix whose size is the rank. At rank $258$, with nuisance scales on a coarse grid, the intervals had been $<<jt.old.min>>$--$<<jt.old.max>>$~nats wide on the training sites, wider than the differences between the candidates, and no index could be excluded. Two changes resolve the comparison: level $2048$, where $\rho$ is at most <<jt.rho.new>>, and continuous optimisation of $\sigma_T$, $\sigma_g$ and the noise. All training intervals are then at most <<jt.wmax>>~nats wide. On $20$ sites, where the dense restricted likelihood is available, the intervals contained it in all $15$ settings tested.
+
+The answer depends on how large a surface history is allowed. $\sigma_T$ is the standard deviation of the history after $530$ years. Without a limit its estimates are far beyond any climate signal, from <<jt.sT.lo>>~K at $H=\frac12$ to <<jt.sT.hi>>~K at $H=0.95$, because the profiles constrain only slow components of the history. We therefore report the score as a function of an upper limit on $\sigma_T$. On the training sites and on all sites, $H=\frac12$ has the highest score at every limit between $1$ and $32\,768$~K (Figure~\ref{fig:real}d), and the upper bounds of all $21\,607$ nuisance-grid points of every other index lie below its lower bound. With $\sigma_T\le8$~K the training margin is <<jt.tr8>>~nats, and without a limit it is <<jt.trf>>~nats (Table~\ref{tab:real}). The held-out scores are less uniform. With $\sigma_T\le32$~K they favour $H=\frac12$ by <<jt.he32>>~nats, with $\sigma_T\le8$~K the first four indices lie within <<jt.he8spread>>~nats, and with unrestricted amplitudes all six lie within <<jt.hefspread>>~nats, $H=0.95$ being <<jt.hefhalf>>~nats above $H=\frac12$. Within physically plausible amplitudes the profiles thus show no persistence beyond Brownian forcing, in agreement with the per-site model. The preference is weaker than for rivers, and the held-out readings do not confirm it when the amplitude is unrestricted.
+
+\begin{widetable}[tbp]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{Memory comparisons on observed records. Differences are log scores (nats) of the best index minus the reference: $H=\frac12$ for rivers, the best other index for boreholes. Training and pooled margins compare a lower with an upper bound and are rounded down.}\label{tab:real}
+\begin{tabular}{@{}lccrrrc@{}}
+\toprule
+Data and model & train/test & best $H$ (train) & training & pooled & held-out & best $H$ (held-out)\\
+\midrule
+<<TABLE.real>>
+\bottomrule
+\end{tabular}
+\end{widetable}
+
+\begin{widefigure}[tbp]\centering
+\includegraphics[width=\textwidth]{Figure_7.pdf}
+\caption{Observed records: (a) river training scores, (b) indices kept per basin at two ranks, (c) per-site borehole scores, and (d) joint borehole model, best upper bound of each index minus the best lower bound of $H=\frac12$, against the amplitude limit.}\label{fig:real}
+\end{widefigure}
+
+\subsection{When the interval stays wide}\label{sec:xop}
+The interval held in every stress test ($m=1000$ windows, 50 data sets each). With noise thirty times smaller than in the main setting ($\tau=0.001\,\mathrm{sd}$) both ends first come within about one nat of $\ell$ at $D=1026$ ($\rho=0.68$); at $H=0.51$ this happens at $D=258$ ($\rho=2.2$) and at $H=0.99$ already at $D=66$ ($\rho=0.08$). It stays wide for increments over short intervals, whose integrands are differences of two point values and decay at the point-value order: at $D=1026$, $\rho=382$ and $\ell-L=171$~nats. In every case $\rho$, computed before the data are seen, signals the outcome. When the data do not come from the model, the interval still bounds the model evidence. For Riemann--Liouville paths with $H=0.75$ and for fBm whose Hurst index switches from $0.6$ to $0.9$ at $t=1/2$, the estimate from $L$ at $D=256$ differs from the exact one by at most $0.03$ (median $0$; 20 data sets each).
+
+\section{Conclusions}\label{sec:concl}
+CovFourier gives Gaussian-process learning from many linear observations of one fBm path an interval that contains the exact log evidence. Coordinates in one covariance-orthonormal basis and the exact variance they omit split the covariance as $K=\Gamma\Gamma^\top+R$, and explicit cosine series give products by $R$ without forming $K$. The interval contained the dense reference in all <<e1.n>> evaluations. For $2000$ window averages at rank $1016$ it was <<rk.W75.cf1016>>~nats wide, <<rk.W75.f1016>> times narrower than conjugate-gradient bounds that multiply by $K$ (<<rk.W75.cg1016>>~nats). For $8000$ windows, setup and one evaluation at rank $1024$ were <<sc.f8>> times faster than dense Cholesky, and one million windows were processed in <<st.min>>~min using <<st.gib>>~GiB.
+
+The moments of the highest rank serve all lower ranks, so a comparison starts cheaply and only overlapping intervals are refined. This rule kept the exact grid maximiser of $H$ in all $300$ simulated data sets and decided <<cam.both.504>> of $400$ held-out camera rankings with the correct sign. River storage favoured persistent increments by at least <<riv.margin>>~nats over $H=1/2$. For $690$ boreholes coupled by one surface history, $H=1/2$ had the highest training and pooled evidence at every amplitude limit; the held-out readings agreed for amplitudes up to $32$~K and did not separate the indices when the amplitude was unrestricted (spread <<jt.hefspread>>~nats).
+
+The construction covers linear observations of one path with $1/2\le H<1$ and is most useful for observations smoother than point values. For point values the omitted variance decays only like $D^{-2H}$, and conjugate-gradient bounds with products by $K$ give narrower intervals; for $H=1/2$ state-space recursions are exact and faster. Inducing points remain cheaper per candidate. The computed intervals carry rounding allowances from a first-order model, not interval arithmetic. Coordinates for $H<1/2$ and inference from several observed paths are natural extensions. Analytically continued fractional Wiener--Hermite expansions treat $0<H<1/2$ through the spectral form of the Wiener-integral energy and give deterministic error bounds for terminal risk measures \cite{AHMED2026111045}.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Eslam Ahmed}. Writing -- original draft, Visualization, Software, Methodology, Data curation, Conceptualization. \textbf{Mohamed A. El-Beltagy}. Writing -- review \& editing, Validation, Supervision, Data curation. \textbf{Ahmed Etman}. Writing -- review \& editing, Validation, Software, Formal analysis, Data curation. \textbf{Sroor M. Elnady}. Writing -- review \& editing, Validation, Software, Formal analysis, Data curation.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+The authors acknowledge support from the Science, Technology \& Innovation Funding Authority (STDF), Egypt, under the Basic Sciences Grant (Project ID 50925). The funder had no role in the study design, analysis and interpretation, manuscript preparation or decision to submit the work for publication.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+The authors used ChatGPT and Claude to improve the readability of the manuscript. They reviewed and edited the text and take full responsibility for the published work.
+
+\section*{Data and code availability}
+The designs and seeds for the synthetic studies are given in the Supplementary Material and the accompanying code. The river data are the observed daily streamflow series of the CAMELS-US data set \cite{Newman2015,Addor2017} (\doi{10.5065/D6MW2F4D}, CC BY 4.0). The borehole profiles are from the public NOAA/NCEI borehole database \cite{HuangPollack1998}; the site selection uses CRUTEM5 \cite{Osborn2021}, CRUTEM.5.2.0.0, obtained from \url{http://www.metoffice.gov.uk/hadobs/crutem5} on 30 October 2026, \textcopyright{} British Crown Copyright, Met Office, provided under the Open Government Licence v3. The code is developed at \url{https://github.com/EslamAhmedGaber/fbm-covariance-fourier-expansion}. The archive \texttt{CovFourier\_Code\_and\_Data.zip}, provided as Supplementary Material, contains the version used here: the numerical core, one script per experiment, the regression tests and checks of the mathematical statements, the stored results, and the programs that produce every number, table and figure of the paper.
+
+\appendix
+\section{Proofs}\label{app:proofs}
+\paragraph{Proof of Theorem~\ref{thm:general}}
+\emph{Prefixes and nesting.} Every finite raw prefix $\phi_0,\dots,\phi_{D-1}$ is linearly independent: if $a\,t/T+b\,(t/T)^2$ equals a cosine polynomial on $[0,T]$, its derivative vanishes at $t=0$ and $t=T$, so $a=0$ and $a+2b=0$, and the cosines are independent. The inner product \eqref{eq:ip} is positive definite on the span of finitely many independent bounded functions, so $A_D$ is positive definite and has a unique Cholesky factor $C_D$ with positive diagonal. The leading $D\times D$ block of $C_{D+1}$ is a Cholesky factor of $A_D$ with positive diagonal, hence equals $C_D$, and $v_j=(C_D^{-1}\phi)_j$ does not depend on $D$.
+
+\emph{Completeness.} For $H>1/2$ the kernel $H\beta|u-v|^{\beta-1}$ satisfies $\sup_u\int_0^TH\beta|u-v|^{\beta-1}dv=H\sup_u(u^\beta+(T-u)^\beta)=H2^{2-2H}T^{2H-1}$, so the Schur test gives
+\ifCFtwo
+\begin{equation}\label{eq:schur}
+\nn f^2\le\kappa_{H,T}\|f\|_{L^2}^2,\quad \kappa_{H,T}=H2^{2-2H}T^{2H-1},
+\end{equation}
+for $f\in L^2(0,T)$,
+\else
+\begin{equation}\label{eq:schur}
+\nn f^2\le\kappa_{H,T}\|f\|_{L^2}^2,\qquad \kappa_{H,T}=H2^{2-2H}T^{2H-1},\qquad f\in L^2(0,T),
+\end{equation}
+\fi
+with $\kappa_{1/2,T}=1$. Step functions are dense in $\HH$ by definition; each is the $L^2$ limit of its cosine series, and \eqref{eq:schur} transfers this convergence to $\HH$. Hence the span of the $h_k$, contained in the span of the $v_j$, is dense in $\HH$, and the orthonormal sequence $(v_j)$ is an orthonormal basis. Parseval's identity gives $f=\sum_j\gamma_j(f)v_j$ and $e_D(f)^2=\nn f^2-\sum_{j<D}\gamma_j(f)^2=\sum_{j\ge D}\gamma_j(f)^2\to0$.
+
+\emph{Stochastic statements.} The Wiener integral is a linear isometry from $\HH$ into a Gaussian subspace of $L^2(\Omega)$, so the $Z_j=I_H(v_j)$ are jointly Gaussian with identity covariance, hence independent standard normal, and $I_H(f)=\sum_j\gamma_j(f)Z_j$ in $L^2(\Omega)$. The residual $r_i=I_H(f_i-P_Df_i)$ is jointly Gaussian with $(Z_j)_{j<D}$ and uncorrelated with each of them, because $f_i-P_Df_i$ is orthogonal to $v_j$ for $j<D$; jointly Gaussian and uncorrelated variables are independent. \qed
+
+\paragraph{Proof of Corollary~\ref{cor:order}}
+By Theorem~\ref{thm:general}, $f_i=P_Df_i+(f_i-P_Df_i)$ with $\ip{P_Df_i}{f_l-P_Df_l}=0$, so $K_{il}=\ip{P_Df_i}{P_Df_l}+\ip{f_i-P_Df_i}{f_l-P_Df_l}=(\Gamma\Gamma^\top)_{il}+R_{il}$. $R$ is the Gram matrix of the residuals, hence positive semidefinite with $u^\top Ru=\nn{\sum_iu_i(f_i-P_Df_i)}^2$, $R_{ii}=e_i^2$, and $|R_{il}|\le e_ie_l$ by Cauchy--Schwarz. \qed
+
+\paragraph{Proof of Proposition~\ref{prop:moments}}
+Let $f$ be bounded and measurable and $c\in[0,T]$. Then $\ip{\mathbf 1_{[0,c)}}{f}=\int_0^Tf(u)\,\partial_uR_H(c,u)\,du$, where $R_H(c,u)=\frac12(c^{2H}+u^{2H}-|c-u|^{2H})$ and $\partial_uR_H(c,u)=H[u^\beta+\mathrm{sgn}(c-u)|c-u|^\beta]$. With $f=h_k$, $\int_0^Tu^\beta\cos(\omega u)\,du=\mathrm{Re}\,T^{\beta+1}M_{\beta+1}(\omega T)/(\beta+1)$, and the substitutions $s=c-u$ on $[0,c]$ and $s=u-c$ on $[c,T]$ turn the second term into $\mathrm{Re}\,e^{i\omega c}[c^{\beta+1}M_{\beta+1}(-\omega c)-(T-c)^{\beta+1}M_{\beta+1}(\omega(T-c))]/(\beta+1)$, which is the first formula. The ramp is $F_{a,b}=w^{-1}\int_a^b\mathbf 1_{[0,c)}\,dc$, so $b_k(F_{a,b})$ is the window average of the first formula over $c\in[a,b]$. Substituting $u=c'-s$ and exchanging the order of integration, $\int_0^c\!\int_0^{c'}e^{i\omega(c'-s)}s^\beta ds\,dc'=e^{i\omega c}\int_0^cs^{\beta+1}e^{-i\omega s}ds/(\beta+1)=J(c)/(\beta+1)$, and in the same way $-J_2/(\beta+1)$ is an antiderivative of the second term; this gives the second formula. The norms and the covariances follow from $\E[B_H(s)B_H(t)]=R_H(s,t)$ by integration: for windows $i,l$,
+\ifCFtwo
+\begin{multline*}
+K_{il}=\tfrac12(A_i+A_l)\\
+-\frac{G(b_i-a_l)+G(a_i-b_l)-G(b_i-b_l)-G(a_i-a_l)}{2w_iw_l},
+\end{multline*}
+\else
+\[
+K_{il}=\tfrac12(A_i+A_l)-\frac{G(b_i-a_l)+G(a_i-b_l)-G(b_i-b_l)-G(a_i-a_l)}{2w_iw_l},
+\]
+\fi
+with $G(x)=|x|^{2H+2}/((2H+1)(2H+2))$, $A_i=(b_i^{2H+1}-a_i^{2H+1})/((2H+1)w_i)$, and $\mathrm{Cov}(B_H(z),w_i^{-1}\int_{a_i}^{b_i}B_H)=\frac12[z^{2H}+A_i-(g(b_i-z)-g(a_i-z))/w_i]$ with $g(x)=\mathrm{sgn}(x)|x|^{2H+1}/(2H+1)$. \qed
+
+\paragraph{Proof of Corollary~\ref{cor:orders}}
+By \eqref{eq:eTn}, every bound on a weighted classical tail $\cT_n$ bounds $e_D^2$, $D=n+2$; write $\zeta(s,n)=\sum_{k\ge n}k^{-s}$. \emph{Point values.} For $0<t<T$ and $k\ge1$, $a_k(\mathbf 1_{[0,t)})=\sqrt{2/T}\,\sin(\omega_kt)/\omega_k$, so $\cT_n(\mathbf 1_{[0,t)})=\frac{2c_H^\star}{T}(\frac T\pi)^{1+2H}\sum_{k\ge n}k^{-1-2H}\sin^2(k\pi t/T)$, whose asymptotic form for fixed $t$ is the noise rate of \cite[after Lemma~3]{AhmedCosChaos}. \emph{Window averages.} For $0<a<b\le T$ and $w=b-a$, $F_{a,b}'=-w^{-1}\mathbf 1_{(a,b)}$, and one integration by parts, whose boundary terms vanish because $\sin(\omega_k\cdot0)=\sin(\omega_kT)=0$, gives $a_k(F_{a,b})=\sqrt{2/T}\,(\cos\omega_ka-\cos\omega_kb)/(w\,\omega_k^2)$. Hence $\cT_n(F_{a,b})\le\frac{8c_H^\star}{Tw^2}(\frac T\pi)^{3+2H}\zeta(3+2H,n)=O(w^{-2}n^{-2H-2})$. \emph{Smooth integrands.} For $f\in C^4[0,T]$ let $p_f(t)=f'(0)t+(f'(T)-f'(0))t^2/(2T)$ and $g=f-p_f$, so that $g'(0)=g'(T)=0$. Four integrations by parts give $|a_k(g)|\le\sqrt{2/T}\,M_f\,\omega_k^{-4}$ with $M_f=|f^{(3)}(0)|+|f^{(3)}(T)|+\|f^{(4)}\|_{L^1}$, and the second form of \eqref{eq:eTn} gives $e_D(f)^2\le\cT_n(g)=O(n^{-2H-6})$. \emph{Feature count.} If $e_i^2\le\vartheta_in^{-\alpha}$, then $\rho\le n^{-\alpha}\sum_i\vartheta_i/\tau^2\le\varepsilon$ for $n\ge(\sum_i\vartheta_i/(\tau^2\varepsilon))^{1/\alpha}$, which is \eqref{eq:Dcount}. \qed
+
+\paragraph{Proof of Proposition~\ref{prop:nested}}
+(a) The leading $n\times n$ block of $L_N$ is the Cholesky factor $L_n$ of $G_n$, and $L_N^{-1}$ is lower triangular with leading block $L_n^{-1}$. The first $n$ columns of $BL_N^{-\top}$ are therefore $(b_k(F_i))_{k<n}L_n^{-\top}$, the inner products of the observations with the orthonormal family $L_n^{-1}(h_0,\dots,h_{n-1})^\top$ of $\cC_n$. The inclusions follow from the definition of $\cV_{n,N}$. (b) With $P_V$ the covariance-orthogonal projection, $u^\top R_Vu=\nn{(I-P_V)\sum_iu_iF_i}^2$, which does not increase when $V$ grows, so $R_{V'}\preceq R_V$. Hence the diagonal and the trace of $R$ do not increase, $C_{V'}=C_V+R_V-R_{V'}\succeq C_V$, and the inverse and the determinant are monotone in the Loewner order. (c) The union of the $\cC_n$ is dense in $\HH$ by the proof of Theorem~\ref{thm:general}, so each of the $m$ terms $\nn{(I-P_{\cC_n})F_i}^2$ tends to zero. \qed
+
+\paragraph{Proof of Theorem~\ref{thm:residual}}
+Put $g=\sum_ix_iF_i$ and let $P$ be the projection onto $V$. Since $PF_i$ has the cosine coefficients $\Phi\gamma_i$, $g-Pg=w+\zeta$, where $w=\sum_{k<N}c_kh_k$ and $\zeta=\sum_{k\ge N}a_k(g)h_k$ is $L^2$-orthogonal to $h_0,\dots,h_{N-1}$. Exactly, $\nn w^2=c^\top G_Nc=h^2$, and $\nn\zeta^2\le\Lambda_N\|\zeta\|_{L^2}^2=\Lambda_Nt=\eta^2$ by the tail bound of \cite[Lemma~3]{AhmedCosChaos} and Parseval's identity. (a) By Corollary~\ref{cor:order}, $x^\top Rx=\nn{g-Pg}^2$, and the triangle inequality gives both bounds. (b) Since $g-Pg$ is orthogonal to $V$, $(Rx)_i=\ip{F_i}{g-Pg}=\ip{F_i-PF_i}{w}+\ip{F_i-PF_i}{\zeta}$. The first term is $\sum_kb_k(F_i)c_k-\gamma_i^\top\Phi^\top G_Nc=p_i$, and the second is at most $e_i\eta$ in absolute value. (c) For every $x$, with $r_\ast=y-K_\tau x$,
+\[
+y^\top K_\tau^{-1}y=2x^\top y-x^\top K_\tau x+r_\ast^\top K_\tau^{-1}r_\ast .
+\]
+Here $x^\top K_\tau x=x^\top Cx+x^\top Rx$, bounded on both sides by (a), and $r_\ast^\top K_\tau^{-1}r_\ast\ge0$, which gives the lower bound. Also $r_\ast=r-\delta$ with $\delta=Rx-p$, so $r_\ast^\top K_\tau^{-1}r_\ast\le r_\ast^\top C^{-1}r_\ast\le(\sqrt{r^\top C^{-1}r}+\sqrt{\delta^\top C^{-1}\delta})^2$, and $\delta^\top C^{-1}\delta\le|\delta|^2/\tau^2\le\eta^2\sum_ie_i^2/\tau^2=\eta^2\rho$ by (b). For integrands that are a cosine series of length $N$ plus a quadratic, $g-Pg$ is a cosine series of length $N$ plus a quadratic, and its norm is computed from $G_N$, the cosine--polynomial moments and the polynomial products; no tail term arises. The combination $\sum_ix_iF_i$ of indicators is piecewise constant, and of ramps piecewise linear, with breakpoints at the $2m$ window ends; after one sort its squared $L^2$ norm is a sum over the breakpoint intervals. \qed
+
+\paragraph{Proof of Corollary~\ref{cor:width}}
+(a) $U-L\le\frac12[\sum_i\log(1+e_i^2/\tau^2)+a-q]$ with $a-q\le a-a^2/(a+b)=ab/(a+b)\le b$, and $\log(1+s)\le s$. By Corollary~\ref{cor:order} and Cauchy--Schwarz, $v^\top Rv\le(|v|^\top e)^2\le|v|^2\tr R$, and $\tau^2|v|^2\le v^\top Cv=a$. (b) Since $L\ge L_{\rm T}$ and $\E[\ell-L_{\rm T}]=\mathrm{KL}(N(0,C+R)\,\|\,N(0,C))+\tr R/(2\tau^2)\le\frac12\tr(C^{-1}R)+\frac12\rho\le\rho$. (c) With the residuals at their prior law, the optimal Gaussian $q(Z)$ attains the collapsed bound, $L_{\rm T}=\ell-\mathrm{KL}(q(Z)p(r)\,\|\,p(Z,r\mid y))$ \cite{Titsias2009}, and the divergence of the marginals in $Z$ is not larger. For the means, the Donsker--Varadhan inequality with $h=\lambda(g^\top Z-\E[g^\top Z\mid y])$ and the Gaussian law $p(Z\mid y)$ gives $|\E_qg^\top Z-\E[g^\top Z\mid y]|\le s\sqrt{2\,\mathrm{KL}(q\|p(Z\mid y))}$, with $s^2=g^\top\mathrm{Cov}(Z\mid y)g$. Finally $\mathrm{Cov}(Z\mid y)=(I+\Gamma^\top(R+\tau^2I)^{-1}\Gamma)^{-1}\preceq(I+\Gamma^\top\Gamma/(\tau^2+\tr R))^{-1}$. \qed
+
+\paragraph{Proof of Theorem~\ref{thm:pred}}
+For positive definite $M$ partitioned like $(y,z)$, the conditional covariance satisfies $S_M=\min_{W'}[W',I]M[W',I]^\top$ in the Loewner order, attained at $W'=-M_{zy}M_{yy}^{-1}$. With $M=K_\tau$ and the row matrix $W$ of the theorem, $S_K\preceq W(C+R)W^\top=S_C+WRW^\top$; and $K_\tau\succeq C$ gives $[W',I]K_\tau[W',I]^\top\succeq[W',I]C[W',I]^\top\succeq S_C$ for every $W'$, hence $S_K\succeq S_C$. Therefore $I\preceq L_S^{-1}S_KL_S^{-\top}\preceq I+L_S^{-1}WRW^\top L_S^{-\top}$, and Hadamard's inequality for the last matrix, whose diagonal entries are $1+u_j^\top Ru_j$, gives \eqref{eq:preddet}. The score is $\log p(z\mid y)=-\frac12\log\det S_K-\frac12(q_{yz}-q_y)-\frac h2\log2\pi$; insert \eqref{eq:preddet} with $u_j^\top Ru_j\le\cB(u_j)$ and the bounds of the two quadratic forms. \qed
+
+\paragraph{Proof of Proposition~\ref{prop:separate}}
+(a) Every $I_\psi$ contains $\ell(\psi)$, as an intersection of intervals that do. If $\hat\psi$ maximises $\ell$, then $\sup I_{\hat\psi}\ge\ell(\hat\psi)\ge\ell(\psi')\ge\inf I_{\psi'}$ for all $\psi'$, so $\hat\psi$ is never discarded; for two candidates the survivor is therefore the one with the larger exact score. (b) If $\psi$ is kept, $\sup I_\psi\ge\inf I_{\hat\psi}$, so $\ell(\psi)+|I_\psi|\ge\ell(\hat\psi)-|I_{\hat\psi}|$; hence $\psi$ is discarded once $|I_\psi|+|I_{\hat\psi}|<\ell(\hat\psi)-\ell(\psi)$. By Corollary~\ref{cor:width}(a) with $b\le(|v|^\top e)^2\le\rho a$ and $a\le|y|^2/\tau^2$, the width is at most $\frac12\rho_n(1+|y|^2/\tau^2)$, and $\rho_n\to0$ by Proposition~\ref{prop:nested}(c). For profiled scores, $L^\ast$ and $U^\ast$ at fixed $\kappa$ are continuous functions of the same quantities and converge to $\ell^\ast$ in the same way. For Theorem~\ref{thm:pred} the additional terms $u_j^\top Ru_j\le|u_j|^2\tr R$ vanish as well, because $|u_j|^2\le1/\tau^2$. (c) The cost of level $n_{J-i}=2^{-i}n_J$ is $4^{-i}$ times that of level $n_J$, and $\sum_{i\ge0}4^{-i}=4/3$. \qed
+
+\ifCFtwo\setlength{\bibsep}{2.5pt plus 1pt}\fi
+\begin{thebibliography}{99}
+\bibitem{MandelbrotVanNess1968} B.B. Mandelbrot, J.W. Van Ness, Fractional Brownian motions, fractional noises and applications, SIAM Rev. 10 (1968) 422--437. \doi{10.1137/1010093}
+\bibitem{RasmussenWilliams2006} C.E. Rasmussen, C.K.I. Williams, Gaussian Processes for Machine Learning, MIT Press, Cambridge, MA, 2006.
+\bibitem{QuinoneroCandela2005} J. Qui\~nonero-Candela, C.E. Rasmussen, A unifying view of sparse approximate Gaussian process regression, J. Mach. Learn. Res. 6 (2005) 1939--1959.
+\bibitem{Bauer2016} M. Bauer, M. van der Wilk, C.E. Rasmussen, Understanding probabilistic sparse Gaussian process approximations, in: Advances in Neural Information Processing Systems 29, 2016, pp. 1533--1541.
+\bibitem{Titsias2009} M. Titsias, Variational learning of inducing variables in sparse Gaussian processes, in: Proceedings of the 12th International Conference on Artificial Intelligence and Statistics, PMLR 5, 2009, pp. 567--574.
+\bibitem{LazaroGredilla2009} M. L\'azaro-Gredilla, A.R. Figueiras-Vidal, Inter-domain Gaussian processes for sparse inference using inducing features, in: Advances in Neural Information Processing Systems 22, 2009, pp. 1087--1095.
+\bibitem{Wu2021} L. Wu, A. Miller, L. Anderson, G. Pleiss, D. Blei, J. Cunningham, Hierarchical inducing point Gaussian process for inter-domain observations, in: Proceedings of the 24th International Conference on Artificial Intelligence and Statistics, PMLR 130, 2021, pp. 2926--2934.
+\bibitem{Titsias2025} M.K. Titsias, New bounds for sparse variational Gaussian processes, in: Proceedings of the 42nd International Conference on Machine Learning, PMLR 267, 2025, pp. 59621--59638.
+\bibitem{Titsias2014} M.K. Titsias, Variational inference for Gaussian and determinantal point processes, in: Workshop on Advances in Variational Inference, Neural Information Processing Systems, 2014.
+\bibitem{Burt2020} D.R. Burt, C.E. Rasmussen, M. van der Wilk, Convergence of sparse variational inference in Gaussian processes regression, J. Mach. Learn. Res. 21 (2020) paper no.~131, 1--63.
+\bibitem{Artemev2021} A. Artemev, D.R. Burt, M. van der Wilk, Tighter bounds on the log marginal likelihood of Gaussian process regression using conjugate gradients, in: Proceedings of the 38th International Conference on Machine Learning, PMLR 139, 2021, pp. 362--372.
+\bibitem{Gardner2018} J.R. Gardner, G. Pleiss, D. Bindel, K.Q. Weinberger, A.G. Wilson, GPyTorch: blackbox matrix-matrix Gaussian process inference with GPU acceleration, in: Advances in Neural Information Processing Systems 31, 2018, pp. 7576--7586.
+\bibitem{Bui2025} T.D. Bui, M.K. Titsias, Sparse Gaussian processes: structured approximations and power-EP revisited, in: Advances in Neural Information Processing Systems 38, 2025, pp. 117067--117092. \doi{10.52202/085713-3530}
+\bibitem{Hoxha2026} M. Hoxha, Geometry-aware block selection for sparse variational Gaussian processes, arXiv:2610.28256, 2026.
+\bibitem{Xun2026} H. Xun, Spectral and directional approximation in sparse variational Gaussian processes, arXiv:2612.24419, 2026.
+\bibitem{Wenger2024} J. Wenger, K. Wu, P. Hennig, J.R. Gardner, G. Pleiss, J.P. Cunningham, Computation-aware Gaussian processes: model selection and linear-time inference, in: Advances in Neural Information Processing Systems 37, 2024, pp. 31316--31349. \doi{10.52202/079017-0984}
+\bibitem{SnelsonGhahramani2006} E. Snelson, Z. Ghahramani, Sparse Gaussian processes using pseudo-inputs, in: Advances in Neural Information Processing Systems 18, MIT Press, 2006, pp. 1257--1264.
+\bibitem{Ambikasaran2016} S. Ambikasaran, D. Foreman-Mackey, L. Greengard, D.W. Hogg, M. O'Neil, Fast direct methods for Gaussian processes, IEEE Trans. Pattern Anal. Mach. Intell. 38 (2016) 252--265. \doi{10.1109/TPAMI.2015.2448083}
+\bibitem{KatzfussGuinness2021} M. Katzfuss, J. Guinness, A general framework for Vecchia approximations of Gaussian processes, Stat. Sci. 36 (2021) 124--141. \doi{10.1214/19-STS755}
+\bibitem{RahimiRecht2007} A. Rahimi, B. Recht, Random features for large-scale kernel machines, in: Advances in Neural Information Processing Systems 20, 2007, pp. 1177--1184.
+\bibitem{Hensman2018} J. Hensman, N. Durrande, A. Solin, Variational Fourier features for Gaussian processes, J. Mach. Learn. Res. 18 (2018) paper no.~151, 1--52.
+\bibitem{SolinSarkka2020} A. Solin, S. S\"arkk\"a, Hilbert space methods for reduced-rank Gaussian process regression, Stat. Comput. 30 (2020) 419--446. \doi{10.1007/s11222-019-09886-w}
+\bibitem{Burt2019} D.R. Burt, C.E. Rasmussen, M. van der Wilk, Rates of convergence for sparse variational Gaussian process regression, in: Proceedings of the 36th International Conference on Machine Learning, PMLR 97, 2019, pp. 862--871.
+\bibitem{Beran2013} J. Beran, Y. Feng, S. Ghosh, R. Kulik, Long-Memory Processes: Probabilistic Properties and Statistical Methods, Springer, Berlin, 2013. \doi{10.1007/978-3-642-35512-7}
+\bibitem{AbryVeitch1998} P. Abry, D. Veitch, Wavelet analysis of long-range-dependent traffic, IEEE Trans. Inf. Theory 44 (1998) 2--15. \doi{10.1109/18.650984}
+\bibitem{Coeurjolly2001} J.-F. Coeurjolly, Estimating the parameters of a fractional Brownian motion by discrete variations of its sample paths, Stat. Inference Stoch. Process. 4 (2001) 199--227. \doi{10.1023/A:1017507306245}
+\bibitem{FourreauGarcin2026} M. Fourreau, M. Garcin, Composite likelihood inference of fractional Gaussian processes with sequentially optimal subset selection, arXiv:2606.11962, 2026.
+\bibitem{WoodChan1994} A.T.A. Wood, G. Chan, Simulation of stationary Gaussian processes in $[0,1]^d$, J. Comput. Graph. Stat. 3 (1994) 409--432. \doi{10.1080/10618600.1994.10474655}
+\bibitem{ChiganskyKleptsyna2018} P. Chigansky, M. Kleptsyna, Exact asymptotics in eigenproblems for fractional Brownian covariance operators, Stoch. Process. Appl. 128 (2018) 2007--2059. \doi{10.1016/j.spa.2017.08.019}
+\bibitem{Carmona2000} P. Carmona, L. Coutin, G. Montseny, Approximation of some Gaussian processes, Stat. Inference Stoch. Process. 3 (2000) 161--171. \doi{10.1023/A:1009999518898}
+\bibitem{AbiJaberElEuch2019} E. Abi Jaber, O. El Euch, Multifactor approximation of rough volatility models, SIAM J. Financial Math. 10 (2019) 309--349. \doi{10.1137/18M1170236}
+\bibitem{Harms2021} P. Harms, Strong convergence rates for Markovian representations of fractional processes, Discrete Contin. Dyn. Syst. Ser. B 26 (2021) 5567--5579. \doi{10.3934/dcdsb.2020367}
+\bibitem{Igloi2005} E. Igl\'oi, A rate-optimal trigonometric series expansion of the fractional Brownian motion, Electron. J. Probab. 10 (2005) 1381--1397. \doi{10.1214/EJP.v10-287}
+\bibitem{AhmedCosChaos} E. Ahmed, M.A. El-Beltagy, A. Etman, S.M. Elnady, CosChaos: removing the truncation barrier of Wiener chaos solvers for fractional Brownian motion, manuscript submitted for publication to Chaos, Solitons \& Fractals.
+\bibitem{PipirasTaqqu2000} V. Pipiras, M.S. Taqqu, Integration questions related to fractional Brownian motion, Probab. Theory Relat. Fields 118 (2000) 251--291. \doi{10.1007/s440-000-8016-7}
+\bibitem{Nualart2006} D. Nualart, The Malliavin Calculus and Related Topics, 2nd ed., Springer, Berlin, 2006. \doi{10.1007/3-540-28329-3}
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, Chapter 13, F.W.J. Olver et al. (Eds.), \url{https://dlmf.nist.gov/13}.
+\bibitem{HornJohnson2013} R.A. Horn, C.R. Johnson, Matrix Analysis, 2nd ed., Cambridge University Press, Cambridge, 2013.
+\bibitem{CarslawJaeger1959} H.S. Carslaw, J.C. Jaeger, Conduction of Heat in Solids, 2nd ed., Clarendon Press, Oxford, 1959.
+\bibitem{DaviesHarte1987} R.B. Davies, D.S. Harte, Tests for Hurst effect, Biometrika 74 (1987) 95--101. \doi{10.1093/biomet/74.1.95}
+\bibitem{Berglund2010} A.J. Berglund, Statistics of camera-based single-particle tracking, Phys. Rev. E 82 (2010) 011917. \doi{10.1103/PhysRevE.82.011917}
+\bibitem{Hurst1951} H.E. Hurst, Long-term storage capacity of reservoirs, Trans. Am. Soc. Civ. Eng. 116 (1951) 770--799. \doi{10.1061/taceat.0006518}
+\bibitem{Newman2015} A.J. Newman, M.P. Clark, K. Sampson, A. Wood, L.E. Hay, A. Bock, R.J. Viger, D. Blodgett, L. Brekke, J.R. Arnold, T. Hopson, Q. Duan, Development of a large-sample watershed-scale hydrometeorological data set for the contiguous USA: data set characteristics and assessment of regional variability in hydrologic model performance, Hydrol. Earth Syst. Sci. 19 (2015) 209--223. \doi{10.5194/hess-19-209-2015}
+\bibitem{Addor2017} N. Addor, A.J. Newman, N. Mizukami, M.P. Clark, The CAMELS data set: catchment attributes and meteorology for large-sample studies, Hydrol. Earth Syst. Sci. 21 (2017) 5293--5313. \doi{10.5194/hess-21-5293-2017}
+\bibitem{HuangPollackShen2000} S. Huang, H.N. Pollack, P.-Y. Shen, Temperature trends over the past five centuries reconstructed from borehole temperatures, Nature 403 (2000) 756--758. \doi{10.1038/35001556}
+\bibitem{HuangPollack1998} S. Huang, H.N. Pollack, Global borehole temperature database for climate reconstruction, IGBP PAGES/World Data Center-A for Paleoclimatology Data Contribution Series 1998-044, NOAA/NGDC Paleoclimatology Program, Boulder, CO, 1998; 2016 version, \url{https://www.ncei.noaa.gov/pub/data/paleo/borehole/huang2000/}, accessed 30 October 2026.
+\bibitem{AHMED2026111045} E. Ahmed, M.A. El-Beltagy, S.M. Elnady, Analytically continued fractional Wiener--Hermite expansions for very-rough risk certificates, Commun. Nonlinear Sci. Numer. Simul. 166 (2027) 111045. \doi{10.1016/j.cnsns.2026.111045}
+\bibitem{Osborn2021} T.J. Osborn, P.D. Jones, D.H. Lister, C.P. Morice, I.R. Simpson, J.P. Winn, E. Hogan, I.C. Harris, Land surface air temperature variations across the globe updated to 2019: the CRUTEM5 data set, J. Geophys. Res. Atmos. 126 (2021) e2019JD032352. \doi{10.1029/2019JD032352}
+\end{thebibliography}
+\end{document}

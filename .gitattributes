@@ -1,6 +1,2 @@
-* text=auto eol=lf
-*.pdf binary
-*.png binary
-*.npz binary
-*.zip binary
-reproduction/** -text !eol
+# Preserve the published scientific inputs and checksum manifests byte-for-byte.
+* -text
